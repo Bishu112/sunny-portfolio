@@ -39,7 +39,7 @@
       { title: "Kitchen fire suppression system", category: "Fire Safety", desc: "Installation and setup of a kitchen fire suppression system for safer commercial kitchen operation.", image: "images/projects/kitchen-fire-suppression-1.jpg" },
       { title: "Fire alarm installation", category: "Fire Safety", desc: "Professional fire alarm installation with careful wiring, device placement, and safety-focused setup.", image: "images/projects/fire-alarm-installation-1.jpg" },
       { title: "Full Residential Property Renovation", category: "Renovation & Building", desc: "Complete interior refurbishment, structural carpentry, electrical rewiring, and modern plumbing installation.", image: "images/projects/project-1.jpg" },
-      { title: "Commercial Fire Alarm & Lighting Upgrade", category: "Electrical & Fire Safety", desc: "Fire alarm systems, emergency lighting, and socket distribution with compliance-focused installation.", image: "images/services/service-2.jpg" },
+      { title: "Commercial Fire Alarm & Lighting Upgrade", category: "Electrical & Fire Safety", desc: "Fire alarm systems, emergency lighting, and socket distribution with compliance-focused installation.", image: "images/projects/fire-alarm-installation-2.jpg" },
       { title: "Bespoke Joinery & Kitchen Refurbishment", category: "Carpentry & Interior", desc: "Custom cabinetry, bespoke wooden kitchen fittings, hardwood flooring integration, and plumbing connections.", image: "images/services/service-6.jpg" }
     ];
     var projects = records('sunny_cms_projects').filter(function (p) { return p && typeof p === 'object' && p.active !== false && typeof p.title === 'string' && p.title.trim(); });
