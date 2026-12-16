@@ -974,6 +974,30 @@
     document.getElementById('site-footer').shadowRoot.getElementById('copyrightYear').textContent = new Date().getFullYear();
   })();
 </script>
+<script>
+  // Make home service cards open enquiry form with selected service
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('#track .card').forEach(function (card) {
+      var titleEl = card.querySelector('.card__title');
+      if (!titleEl) return;
+      var service = (titleEl.textContent || '').trim();
+      if (!service) return;
+      card.style.cursor = 'pointer';
+      card.setAttribute('role', 'link');
+      card.setAttribute('tabindex', '0');
+      card.addEventListener('click', function (e) {
+        if (e.target.closest('a')) return;
+        window.location.href = 'contact.html?service=' + encodeURIComponent(service);
+      });
+      card.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          window.location.href = 'contact.html?service=' + encodeURIComponent(service);
+        }
+      });
+    });
+  });
+</script>
 <script src="js/premium.js"></script>
 </body>
 </html>

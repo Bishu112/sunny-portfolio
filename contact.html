@@ -441,12 +441,12 @@
                     <label for="fieldService">Service <span class="field-optional">(optional)</span></label>
                     <select id="fieldService" class="form-control">
                       <option value="">Select a service</option>
-                      <option>General Building &amp; Construction</option>
-                      <option>Electrical Installation</option>
-                      <option>Plumbing</option>
+                      <option>Builder &amp; General Construction</option>
+                      <option>Electrical Installation &amp; Repair</option>
+                      <option>Plumbing &amp; Pipefitting</option>
                       <option>Carpentry &amp; Joinery</option>
                       <option>Fire Alarm Systems</option>
-                      <option>Interior Renovation</option>
+                      <option>Interior Design &amp; Renovation</option>
                       <option>Property Maintenance</option>
                       <option>Other</option>
                     </select>
@@ -781,6 +781,50 @@ document.addEventListener('DOMContentLoaded', function () {
   var msgBox = document.getElementById('contactFormMsg');
   var contactMethod = document.getElementById('fieldContactMethod');
 
+  // Prefill service from query string (e.g. contact.html?service=Plumbing)
+  (function prefillServiceFromQuery() {
+    var params = new URLSearchParams(window.location.search);
+    var requested = (params.get('service') || params.get('subject') || '').trim();
+    if (!requested) return;
+    var select = document.getElementById('fieldService');
+    if (!select) return;
+
+    var normalized = requested.toLowerCase();
+    var matched = '';
+    Array.prototype.forEach.call(select.options, function (opt) {
+      if (matched) return;
+      var val = (opt.value || opt.textContent || '').trim();
+      if (!val) return;
+      var v = val.toLowerCase();
+      if (v === normalized) matched = opt.value || val;
+    });
+    if (!matched) {
+      Array.prototype.forEach.call(select.options, function (opt) {
+        if (matched) return;
+        var val = (opt.value || opt.textContent || '').trim();
+        if (!val) return;
+        var v = val.toLowerCase();
+        if (v.indexOf(normalized) !== -1 || normalized.indexOf(v) !== -1) matched = opt.value || val;
+      });
+    }
+    if (!matched) {
+      var extra = document.createElement('option');
+      extra.value = requested;
+      extra.textContent = requested;
+      select.appendChild(extra);
+      matched = requested;
+    }
+    select.value = matched;
+
+    // Scroll the enquiry form into view when a service was preselected
+    var target = document.getElementById('enquiryHeading') || select;
+    if (target && typeof target.scrollIntoView === 'function') {
+      setTimeout(function () {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 150);
+    }
+  })();
+
   function showError(id) {
     document.getElementById(id).classList.add('show');
   }
@@ -982,6 +1026,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <script src="js/premium.js"></script>
 </body>
 </html>
+
 
 
 
