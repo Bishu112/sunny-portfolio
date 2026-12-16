@@ -346,15 +346,16 @@
 <script>
 document.addEventListener('DOMContentLoaded', function () {
   var defaults = [
-    { id: 1, title: "Full Residential Property Renovation", category: "Renovation & Building", location: "London, UK", date: "2025", image: "images/projects/project-1.jpg", desc: "Complete interior refurbishment, structural carpentry, electrical rewiring, and modern plumbing installation for a 3-bedroom Victorian townhouse in London.", skills: ["General Construction", "Electrical", "Plumbing", "Carpentry"] },
-    { id: 2, title: "Commercial Fire Alarm & Lighting Upgrade", category: "Electrical & Fire Safety", location: "Greater London", date: "2024", image: "images/services/service-2.jpg", desc: "Installation, testing, and BS 5839 compliance inspection of commercial fire alarm systems, emergency lighting arrays, and heavy-duty socket distribution.", skills: ["Fire Alarm Systems", "Electrical Installation", "Fault Finding"] },
-    { id: 3, title: "Bespoke Joinery & Kitchen Refurbishment", category: "Carpentry & Interior", location: "London, UK", date: "2024", image: "images/services/service-6.jpg", desc: "Custom cabinetry craftsmanship, bespoke wooden kitchen fittings, hardwood flooring integration, and professional plumbing connections.", skills: ["Carpentry", "Plumbing", "Interior Design"] }
+    { id: 1, title: "Kitchen Fire Suppression System", category: "Electrical & Fire Safety", location: "London, UK", date: "2026", image: "images/projects/kitchen-fire-suppression-1.jpg", images: ["images/projects/kitchen-fire-suppression-1.jpg", "images/projects/kitchen-fire-suppression-2.jpg"], desc: "Installation and setup of a kitchen fire suppression system, supporting safer commercial kitchen operation with compliant fire-safety protection.", skills: ["Fire Alarm Systems", "Fire Suppression", "Electrical Installation", "Safety Compliance"] },
+    { id: 2, title: "Full Residential Property Renovation", category: "Renovation & Building", location: "London, UK", date: "2025", image: "images/projects/project-1.jpg", desc: "Complete interior refurbishment, structural carpentry, electrical rewiring, and modern plumbing installation for a 3-bedroom Victorian townhouse in London.", skills: ["General Construction", "Electrical", "Plumbing", "Carpentry"] },
+    { id: 3, title: "Commercial Fire Alarm & Lighting Upgrade", category: "Electrical & Fire Safety", location: "Greater London", date: "2024", image: "images/services/service-2.jpg", desc: "Installation, testing, and BS 5839 compliance inspection of commercial fire alarm systems, emergency lighting arrays, and heavy-duty socket distribution.", skills: ["Fire Alarm Systems", "Electrical Installation", "Fault Finding"] },
+    { id: 4, title: "Bespoke Joinery & Kitchen Refurbishment", category: "Carpentry & Interior", location: "London, UK", date: "2024", image: "images/services/service-6.jpg", desc: "Custom cabinetry craftsmanship, bespoke wooden kitchen fittings, hardwood flooring integration, and professional plumbing connections.", skills: ["Carpentry", "Plumbing", "Interior Design"] }
   ];
 
   var cmsProjects = null;
   try { cmsProjects = JSON.parse(localStorage.getItem('sunny_cms_projects') || 'null'); } catch (e) { /* Browser storage is unavailable or invalid. */ }
-  // Only show projects deliberately added in this browser; sample records are not verified work.
-  var projects = Array.isArray(cmsProjects) ? cmsProjects : [];
+  // Use CMS projects when available; otherwise show the default portfolio projects.
+  var projects = (Array.isArray(cmsProjects) && cmsProjects.length) ? cmsProjects : defaults;
 
   var container = document.getElementById('projectsContainer');
 
@@ -399,7 +400,19 @@ document.addEventListener('DOMContentLoaded', function () {
       var desc = esc(project.desc || project.description || '');
       var title = esc(project.title || 'Untitled Project');
 
-      html += '<div class="project-card" data-category="' + cat.replace(/"/g, '&quot;') + '"><div style="display:flex;flex-direction:column;height:100%;"><div class="project-card-image"><img src="' + imgSrc + '" alt="' + title.replace(/"/g, '&quot;') + '" loading="lazy"><span class="project-card-category">' + cat + '</span></div><div class="project-card-body"><div class="project-meta"><span><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> ' + loc + '</span><span><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> ' + date + '</span></div><h3 class="project-title-sm" style="margin-top:0.75rem;">' + title + '</h3><p class="project-desc" style="margin-top:0.5rem;">' + desc + '</p><div class="project-skills">' + skillsHtml + '</div></div><div class="project-card-footer"><a href="contact.html">Inquire About This Project <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline;vertical-align:middle;margin-left:0.25rem;" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div></div></div>';
+      var imgs = Array.isArray(project.images) && project.images.length ? project.images : [project.image];
+      var mainImg = esc(safeImg(imgs[0]));
+      var galleryHtml = '';
+      if (imgs.length > 1) {
+        galleryHtml = '<div style="display:flex;gap:0.5rem;padding:0.75rem 1rem 0;flex-wrap:wrap;">';
+        imgs.forEach(function (im, idx) {
+          var src = esc(safeImg(im));
+          galleryHtml += '<img src="' + src + '" alt="' + title.replace(/"/g, '&quot;') + ' photo ' + (idx + 1) + '" loading="lazy" style="width:72px;height:56px;object-fit:cover;border-radius:0.5rem;border:2px solid ' + (idx === 0 ? 'var(--amber-500)' : 'rgba(15,23,42,0.12)') + ';cursor:pointer;" data-main="' + src + '" onclick="(function(el){var card=el.closest(\'.project-card\');var m=card.querySelector(\'.project-main-img\');if(m) m.src=el.getAttribute(\'data-main\');card.querySelectorAll(\'[data-main]\').forEach(function(t){t.style.borderColor=\'rgba(15,23,42,0.12)\';});el.style.borderColor=\'var(--amber-500)\';})(this)">';
+        });
+        galleryHtml += '</div>';
+      }
+
+      html += '<div class="project-card" data-category="' + cat.replace(/"/g, '&quot;') + '"><div style="display:flex;flex-direction:column;height:100%;"><div class="project-card-image"><img class="project-main-img" src="' + mainImg + '" alt="' + title.replace(/"/g, '&quot;') + '" loading="lazy"><span class="project-card-category">' + cat + '</span></div>' + galleryHtml + '<div class="project-card-body"><div class="project-meta"><span><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> ' + loc + '</span><span><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> ' + date + '</span></div><h3 class="project-title-sm" style="margin-top:0.75rem;">' + title + '</h3><p class="project-desc" style="margin-top:0.5rem;">' + desc + '</p><div class="project-skills">' + skillsHtml + '</div></div><div class="project-card-footer"><a href="contact.html?service=' + encodeURIComponent(project.title || 'General Building & Construction') + '">Inquire About This Project <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline;vertical-align:middle;margin-left:0.25rem;" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a></div></div></div>';
     });
 
     html += '</div>';
