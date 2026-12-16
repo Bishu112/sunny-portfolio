@@ -255,6 +255,26 @@ if (mybutton) {
   zoneR.addEventListener('mouseenter',onEnter(1));zoneR.addEventListener('mouseleave',onLeave());zoneR.addEventListener('mousemove',onMove(1));
   cards.forEach(c=>c.addEventListener('mouseenter',()=>{if(sliding)stopSlide();}));
   dotBtns.forEach((d,i)=>d.addEventListener('click',()=>doSnap(i)));
+  const prevBtn = document.getElementById('sliderPrev');
+  const nextBtn = document.getElementById('sliderNext');
+  function goPrev(){
+    if(isNativeSwipe()){
+      const cardW = cards[0] ? (cards[0].getBoundingClientRect().width + 14) : 300;
+      wrap.scrollBy({left: -cardW, behavior:'smooth'});
+    } else {
+      doSnap(Math.max(0, snapIdx-1));
+    }
+  }
+  function goNext(){
+    if(isNativeSwipe()){
+      const cardW = cards[0] ? (cards[0].getBoundingClientRect().width + 14) : 300;
+      wrap.scrollBy({left: cardW, behavior:'smooth'});
+    } else {
+      doSnap(Math.min(MAX_SNP, snapIdx+1));
+    }
+  }
+  if(prevBtn) prevBtn.addEventListener('click', function(e){ e.preventDefault(); goPrev(); });
+  if(nextBtn) nextBtn.addEventListener('click', function(e){ e.preventDefault(); goNext(); });
   document.addEventListener('keydown',e=>{
     if (!e.target.closest || !e.target.closest('.expertise') || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
     if(e.key==='ArrowRight'){e.preventDefault();doSnap(Math.min(MAX_SNP,snapIdx+1));}
