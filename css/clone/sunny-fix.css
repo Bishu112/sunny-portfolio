@@ -1,0 +1,217 @@
+/* Sunny Thakur Lohar adaptations for the clone homepage.
+   Loaded last so these rules win over css/clone/style.css,
+   mirroring ASU REF PORT/css/sunny-fix.css. */
+
+@media screen and (min-width: 861px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  }
+  .panel-center {
+    align-items: flex-end;
+    justify-content: center;
+    padding-top: clamp(72px, 10vh, 110px);
+    padding-right: clamp(16px, 2.5vw, 40px);
+    padding-bottom: clamp(18px, 4vh, 42px);
+    padding-left: clamp(16px, 2.5vw, 40px);
+  }
+  .person-wrap {
+    position: relative;
+    width: min(500px, 100%);
+    height: min(72vh, 620px);
+    margin-inline: auto;
+    border-radius: 24px;
+    overflow: hidden;
+    background: linear-gradient(165deg, rgba(108, 92, 231, 0.16), rgba(245, 158, 11, 0.12));
+    border: 1px solid rgba(108, 92, 231, 0.20);
+  }
+  html.dark-mode .person-wrap {
+    background: linear-gradient(165deg, rgba(157, 124, 255, 0.20), rgba(245, 158, 11, 0.12));
+    border-color: rgba(157, 124, 255, 0.30);
+  }
+  .hero .person-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+  .hero .badge-l { left: 51%; top: 15%; }
+  .hero .badge-r { left: auto; right: 2%; top: auto; bottom: 12%; }
+}
+
+@media screen and (max-width: 860px) {
+  .panel-center {
+    padding: 28px 20px 6px;
+    justify-content: center;
+  }
+  .person-wrap {
+    position: relative;
+    width: min(400px, 88vw);
+    height: 460px;
+    margin-inline: auto;
+    border-radius: 24px;
+    overflow: hidden;
+    background: linear-gradient(165deg, rgba(108, 92, 231, 0.16), rgba(245, 158, 11, 0.12));
+    border: 1px solid rgba(108, 92, 231, 0.20);
+  }
+  html.dark-mode .person-wrap {
+    background: linear-gradient(165deg, rgba(157, 124, 255, 0.20), rgba(245, 158, 11, 0.12));
+    border-color: rgba(157, 124, 255, 0.30);
+  }
+  .hero .person-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+}
+
+/* profile card photo */
+.profile-card .profile-img-ring { display: none; }
+.profile-card .profile-img {
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 14px;
+}
+
+/* portfolio badge colours for Sunny categories */
+.b-renovation { background-color: #f59e0b !important; color: #1a1300 !important; }
+.b-electrical { background-color: #6d28d9 !important; color: #fff !important; }
+.b-carpentry { background-color: #0ea5e9 !important; color: #fff !important; }
+
+/* floating WhatsApp button — bottom-left (back-to-top is bottom-right) */
+.whatsapp-float {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  line-height: 1;
+  text-decoration: none;
+  box-shadow: 0 10px 28px rgba(18, 140, 126, 0.45);
+  z-index: 998;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+.whatsapp-float:hover,
+.whatsapp-float:focus {
+  color: #fff;
+  background: #128c7e;
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 14px 34px rgba(18, 140, 126, 0.55);
+}
+@media screen and (max-width: 420px) {
+  .whatsapp-float { bottom: 18px; left: 18px; width: 50px; height: 50px; font-size: 25px; }
+}
+
+/* ---------- trades + certifications strips (restored from static-site) ---------- */
+.sunny-trades-strip { background: linear-gradient(135deg, #fca61f, #ff8c00); color: #1a1300; }
+.sunny-strip-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  justify-content: center;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+}
+.sunny-cert-strip { background: #ffffff; border-bottom: 1px solid #e5e7eb; }
+.sunny-cert-strip .sunny-strip-inner {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #475569;
+}
+.sunny-cert-item { display: inline-flex; align-items: center; gap: 0.45rem; }
+.sunny-cert-item i { color: #f59e0b; }
+html.dark-mode .sunny-cert-strip { background: #11162a; border-color: #2a3550; }
+html.dark-mode .sunny-cert-strip .sunny-strip-inner { color: #cbd5e1; }
+
+/* ---------- how a job runs process ---------- */
+.sunny-process { padding: 4.5rem 1.25rem 1.5rem; max-width: 1240px; margin: 0 auto; }
+.sunny-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.75rem;
+  margin-top: 2.5rem;
+}
+.sunny-step { border-top: 3px solid #1e293b; padding-top: 1.1rem; }
+html.dark-mode .sunny-step { border-color: #475569; }
+.sunny-step-num {
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fca61f, #ff8c00);
+  color: #1a1300;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 800;
+  font-size: 0.9rem;
+  margin-bottom: 0.75rem;
+}
+.sunny-step h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.25rem; margin-bottom: 0.4rem; }
+.sunny-step p { font-family: 'Inter', sans-serif; color: #64748b; font-size: 0.95rem; line-height: 1.6; }
+html.dark-mode .sunny-step p { color: #94a3b8; }
+
+/* ---------- reviews (restored from static-site) ---------- */
+.sunny-review-btn { margin-top: 1.1rem; }
+.sunny-stars { color: #f59e0b; letter-spacing: 0.18rem; margin: 0.3rem 0 0.4rem; font-size: 0.9rem; }
+.sunny-rv-overlay {
+  position: fixed; inset: 0; background: rgba(2, 6, 23, 0.65); z-index: 1200;
+  display: none; align-items: center; justify-content: center; padding: 1rem;
+}
+.sunny-rv-overlay.open { display: flex; }
+.sunny-rv-card {
+  background: #fff; color: #1e293b; border-radius: 1.25rem; padding: 2rem;
+  width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto;
+  position: relative; font-family: 'Inter', sans-serif;
+}
+html.dark-mode .sunny-rv-card { background: #151a2e; color: #e2e8f0; }
+.sunny-rv-card h3 { font-family: 'Space Grotesk', sans-serif; margin-bottom: 0.35rem; }
+.sunny-rv-card p { color: #64748b; font-size: 0.9rem; }
+html.dark-mode .sunny-rv-card p { color: #94a3b8; }
+.sunny-rv-close {
+  position: absolute; top: 0.75rem; right: 1rem; background: none; border: none;
+  font-size: 1.6rem; line-height: 1; cursor: pointer; color: inherit;
+}
+.sunny-rv-card input, .sunny-rv-card textarea {
+  width: 100%; padding: 0.7rem 0.9rem; border: 1.5px solid #e2e8f0;
+  border-radius: 0.65rem; margin-bottom: 0.75rem; font: inherit;
+  background: #fff; color: #1e293b;
+}
+html.dark-mode .sunny-rv-card input, html.dark-mode .sunny-rv-card textarea {
+  background: #0c1020; border-color: #334155; color: #e2e8f0;
+}
+.sunny-rv-stars { display: flex; gap: 0.3rem; margin: 0.4rem 0 1rem; }
+.rv-star { background: none; border: none; cursor: pointer; font-size: 1.7rem; color: #cbd5e1; padding: 2px; }
+.rv-star.active { color: #f59e0b; }
+.sunny-rv-error { display: none; color: #dc2626; font-size: 0.85rem; margin-bottom: 0.75rem; }
+.sunny-rv-submit { width: 100%; justify-content: center; }
+.sunny-rv-success { display: none; text-align: center; padding: 1.5rem 0; }
+.sunny-rv-success.show { display: block; }
+.sunny-rv-success i { font-size: 2.6rem; color: #22c55e; display: block; margin-bottom: 0.75rem; }
+
+/* ---------- footer page links ---------- */
+.sunny-footer-links { margin-bottom: 0.5rem; font-size: 0.95rem; }
+.sunny-footer-links a { color: inherit; text-decoration: none; margin: 0 0.35rem; }
+.sunny-footer-links a:hover { text-decoration: underline; }
+
+/* ---------- rectangular hero photo (no arch/circle) ---------- */
+.person-wrap {
+  box-shadow: 0 24px 48px -20px rgba(76, 29, 149, 0.35);
+}
+@media screen and (max-width: 860px) {
+  .hero .badge-l { left: 4%; top: auto; bottom: 6%; }
+  .hero .badge-r { right: 4%; top: auto; bottom: 6%; left: auto; }
+}

@@ -1,0 +1,31 @@
+/* Local, privacy-friendly customer help widget. */
+#sunny-chat{position:fixed;z-index:1100;left:1rem;bottom:1rem;font-family:Inter,Arial,sans-serif;color:#1e1b2a;line-height:1.45}
+#sunny-chat.sunny-chat--right{left:auto;right:1rem}
+#sunny-chat *{box-sizing:border-box}
+html body #sunny-chat button{font:inherit;cursor:pointer;text-transform:none;letter-spacing:normal}
+html body #sunny-chat button:focus-visible,html body #sunny-chat a:focus-visible,html body #sunny-chat input:focus-visible{outline:3px solid #a778f6!important;outline-offset:3px}
+html body #sunny-chat .sc-launcher{display:flex;align-items:center;gap:.55rem;min-height:48px;padding:.7rem 1rem;border:0;border-radius:999px;background:#6d28d9!important;color:#fff!important;box-shadow:0 8px 24px rgba(53,27,88,.25);font-size:.875rem;font-weight:700}
+#sunny-chat .sc-launcher svg{width:19px;height:19px;flex:none}
+#sunny-chat .sc-panel[hidden]{display:none!important}
+#sunny-chat .sc-panel{position:fixed;left:1rem;bottom:5.25rem;display:flex;flex-direction:column;width:min(360px,calc(100vw - 2rem));height:min(570px,calc(100vh - 6.25rem));height:min(570px,calc(100dvh - 6.25rem));min-height:0;background:#fff;border:1px solid #e2dced;border-radius:18px;overflow:hidden;box-shadow:0 18px 50px rgba(26,20,39,.25)}
+#sunny-chat.sunny-chat--right .sc-panel{left:auto;right:1rem}
+#sunny-chat .sc-header{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.85rem 1rem;background:#2d1b49;color:#fff;flex:none}
+#sunny-chat .sc-title{margin:0;color:#fff;font-size:1rem;font-weight:700;line-height:1.2}
+#sunny-chat .sc-subtitle{margin:.2rem 0 0;color:#e5d9fa;font-size:.72rem}
+html body #sunny-chat .sc-close{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:10px;background:transparent!important;color:#fff!important;font-size:1.5rem;line-height:1}
+html body #sunny-chat .sc-close:hover{background:rgba(255,255,255,.13)!important}
+#sunny-chat .sc-log{flex:1 1 auto;min-height:55px;overflow-y:auto;overscroll-behavior:contain;padding:.85rem;background:#f7f5fa}
+#sunny-chat .sc-message{width:fit-content;max-width:94%;padding:.65rem .8rem;margin:0 0 .6rem;border:1px solid #e7e2ed;border-radius:12px;background:#fff;color:#282333;font-size:.83rem;line-height:1.45;overflow-wrap:anywhere;white-space:pre-wrap}
+#sunny-chat .sc-message--user{margin-left:auto;background:#eee6fb;border-color:#e0d0f8}
+#sunny-chat .sc-speaker{display:block;margin-bottom:.2rem;font-size:.68rem;font-weight:700;color:#5b3988}
+#sunny-chat .sc-prompts{display:flex;flex-wrap:wrap;gap:.35rem;padding:.55rem .7rem;border-top:1px solid #eeeaf2;background:#fff;flex:none}
+html body #sunny-chat .sc-prompt{min-height:34px;padding:.34rem .55rem;border:1px solid #d8c9ef;border-radius:999px;background:#faf7ff!important;color:#4e2386!important;font-size:.72rem;font-weight:600}
+html body #sunny-chat .sc-prompt:hover{background:#eee5fc!important}
+#sunny-chat .sc-compose{display:flex;gap:.4rem;padding:.5rem .7rem;background:#fff;flex:none}
+html body #sunny-chat .sc-input{display:block;flex:1 1 auto;min-width:0;height:42px;margin:0;padding:.55rem .65rem;border:1px solid #bdb3c9!important;border-radius:9px;background:#fff!important;color:#1e1b2a!important;font:inherit;font-size:.85rem;box-shadow:none}
+html body #sunny-chat .sc-send{min-width:56px;min-height:42px;padding:.5rem .7rem;border:0;border-radius:9px;background:#6d28d9!important;color:#fff!important;font-size:.8rem;font-weight:700}
+#sunny-chat .sc-links{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .85rem;padding:.25rem .75rem .7rem;background:#fff;font-size:.73rem;flex:none}
+html body #sunny-chat .sc-links a{color:#542196!important;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+body.sunny-chat-open .back-to-top,body.sunny-chat-open #p-top,body.sunny-chat-open #btn-back-to-top{opacity:0!important;pointer-events:none!important}
+@media(max-width:380px){#sunny-chat{left:.75rem;bottom:.75rem}#sunny-chat.sunny-chat--right{left:auto;right:.75rem}#sunny-chat .sc-panel{left:.75rem;bottom:4.75rem;width:calc(100vw - 1.5rem);height:min(570px,calc(100vh - 5.5rem));height:min(570px,calc(100dvh - 5.5rem))}#sunny-chat.sunny-chat--right .sc-panel{right:.75rem}}
+@media(prefers-reduced-motion:reduce){#sunny-chat *,#sunny-chat *::before,#sunny-chat *::after{transition:none!important;animation:none!important}}

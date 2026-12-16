@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin CMS | Sunny Thakur Lohar</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{background-color:#0f172a;color:#e2e8f0;font-family:'Inter',sans-serif;min-height:100vh}
+    .admin-wrap{display:flex;min-height:100vh}
+    .admin-sidebar{width:260px;background-color:#1e293b;border-right:1px solid #334155;padding:1.5rem 1rem;display:flex;flex-direction:column;flex-shrink:0;position:fixed;top:0;left:0;bottom:0;z-index:100;overflow-y:auto}
+    .admin-main{margin-left:260px;flex:1;display:flex;flex-direction:column;min-height:100vh}
+    .admin-header{display:flex;align-items:center;justify-content:space-between;padding:1rem 2rem;background-color:#1e293b;border-bottom:1px solid #334155;position:sticky;top:0;z-index:50}
+    .admin-content{padding:2rem;overflow-y:auto;flex:1}
+    .nav-item{display:flex;align-items:center;gap:0.75rem;padding:0.75rem 1rem;border-radius:0.75rem;font-size:0.875rem;font-weight:500;cursor:pointer;transition:background-color 0.2s;border:none;background:none;color:#94a3b8;width:100%;text-align:left}
+    .nav-item:hover{background-color:rgba(255,255,255,0.05);color:#e2e8f0}.nav-item.active{background-color:#f59e0b;color:#020617;font-weight:700}
+    .nav-item svg{flex-shrink:0}.nav-group{margin-top:2rem}.nav-label{font-size:0.65rem;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;color:#475569;padding:0 1rem;margin-bottom:0.5rem}
+    .card{background-color:#1e293b;border:1px solid #334155;border-radius:1.5rem;padding:2rem;margin-bottom:1.5rem}
+    .card-title{font-size:1.125rem;font-weight:700;font-family:'Space Grotesk',sans-serif;color:#f8fafc;margin-bottom:1.5rem}
+    .stat-grid{display:grid;grid-template-columns:1fr;gap:1rem}.stat-card{padding:1.5rem;border-radius:1rem;background-color:rgba(30,41,59,0.5);border:1px solid #334155}
+    .stat-label{font-size:0.75rem;color:#94a3b8;text-transform:uppercase;letter-spacing:0.05em;font-weight:600}
+    .stat-value{font-size:2rem;font-weight:700;font-family:'Space Grotesk',sans-serif;color:#f8fafc;margin-top:0.25rem}.stat-change{font-size:0.75rem;margin-top:0.5rem}
+    .form-group{margin-bottom:1rem}.form-label{display:block;font-size:0.8rem;font-weight:600;color:#94a3b8;margin-bottom:0.375rem}
+    .form-input,.form-select{width:100%;padding:0.75rem 1rem;border-radius:0.75rem;border:1px solid #334155;background-color:#0f172a;color:#e2e8f0;font-size:0.875rem;font-family:'Inter',sans-serif;outline:none;transition:border-color 0.2s}
+    .form-input:focus,.form-select:focus{border-color:#f59e0b}.form-textarea{resize:vertical;min-height:100px}
+    .btn{display:inline-flex;align-items:center;gap:0.5rem;padding:0.625rem 1.25rem;border-radius:0.75rem;font-size:0.875rem;font-weight:600;border:none;cursor:pointer;transition:opacity 0.2s;font-family:'Inter',sans-serif}
+    .btn:focus-visible{outline:2px solid #f59e0b;outline-offset:2px}.btn-primary{background-color:#f59e0b;color:#020617}
+    .btn-secondary{background-color:#334155;color:#e2e8f0}.btn-danger{background-color:#dc2626;color:#fff}
+    .btn-sm{padding:0.375rem 0.75rem;font-size:0.75rem}.btn:hover{opacity:0.85}
+    .table-wrap{overflow-x:auto}.table{width:100%;border-collapse:collapse;font-size:0.875rem}
+    .table th{text-align:left;padding:0.75rem 1rem;color:#64748b;font-weight:600;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.05em;border-bottom:1px solid #334155}
+    .table td{padding:0.75rem 1rem;border-bottom:1px solid rgba(51,65,85,0.5);color:#cbd5e1;vertical-align:middle}
+    .table tr:hover td{background-color:rgba(255,255,255,0.02)}.badge{display:inline-block;padding:0.125rem 0.5rem;border-radius:9999px;font-size:0.7rem;font-weight:600}
+    .badge-amber{background-color:rgba(245,158,11,0.1);color:#fbbf24}.badge-green{background-color:rgba(34,197,94,0.1);color:#4ade80}
+    .badge-slate{background-color:rgba(100,116,139,0.2);color:#94a3b8}.badge-red{background-color:rgba(220,38,38,0.1);color:#f87171}
+    .flex{display:flex}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.gap-1{gap:0.25rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.mt-2{margin-top:0.5rem}.mt-4{margin-top:1rem}.mb-2{margin-bottom:0.5rem}.mb-4{margin-bottom:1rem}
+    .text-center{text-align:center}.text-sm{font-size:0.8rem}.text-xs{font-size:0.7rem}.text-muted{color:#64748b}
+    .truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:200px}
+    .empty-state{padding:3rem 1rem;text-align:center;color:#64748b}
+    .empty-state svg{margin:0 auto 1rem;opacity:0.3}
+    .modal-overlay{display:none;position:fixed;inset:0;background-color:rgba(0,0,0,0.7);z-index:200;justify-content:center;align-items:center;padding:1rem}
+    .modal-overlay.open{display:flex}.modal{background-color:#1e293b;border:1px solid #334155;border-radius:1.5rem;padding:2rem;width:100%;max-width:600px;max-height:90vh;overflow-y:auto}
+    .modal-title{font-size:1.125rem;font-weight:700;font-family:'Space Grotesk',sans-serif;color:#f8fafc;margin-bottom:1.5rem}
+    .modal-actions{display:flex;gap:0.75rem;justify-content:flex-end;margin-top:1.5rem;padding-top:1rem;border-top:1px solid #334155}
+    .toast{position:fixed;bottom:1.5rem;right:1.5rem;z-index:300;padding:1rem 1.5rem;border-radius:0.75rem;font-size:0.875rem;font-weight:600;box-shadow:0 10px 15px -3px rgba(0,0,0,0.3);transform:translateY(calc(100% + 3rem));transition:transform 0.3s;max-width:400px}
+    .toast.show{transform:translateY(0)}.toast-success{background-color:#166534;color:#bbf7d0}
+    .toast-error{background-color:#991b1b;color:#fecaca}.toast-info{background-color:#1e3a5f;color:#93c5fd}
+    .sign-out-btn{display:flex;align-items:center;gap:0.75rem;padding:0.75rem 1rem;border-radius:0.75rem;color:#f87171;font-size:0.875rem;font-weight:500;background:none;border:none;cursor:pointer;transition:background-color 0.2s;width:100%;text-align:left;margin-top:1rem;font-family:'Inter',sans-serif}
+    .sign-out-btn:hover{background-color:rgba(220,38,38,0.1)}.sign-out-btn svg{flex-shrink:0}
+    .msg-preview{max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#94a3b8;font-size:0.8rem}
+    .unread-dot{width:8px;height:8px;border-radius:50%;background-color:#f59e0b;display:inline-block;flex-shrink:0}.unread-row{font-weight:600}
+    .unread-row td{color:#f8fafc}.search-bar{display:flex;gap:0.5rem;margin-bottom:1.5rem}
+    .search-bar .form-input{flex:1}
+    @media(min-width:640px){.stat-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(min-width:768px){.stat-grid{grid-template-columns:repeat(4,1fr)}}
+    @media(max-width:767px){.admin-sidebar{width:100%;position:relative;border-right:none;border-bottom:1px solid #334155}
+    .admin-main{margin-left:0}.admin-wrap{flex-direction:column}.admin-header{flex-wrap:wrap;gap:0.75rem}.admin-content{padding:1rem}}
+    .sidebar-top{flex:1}.sidebar-bottom{padding-top:1rem;border-top:1px solid #334155}
+    .img-upload-area{border:2px dashed #334155;border-radius:1rem;padding:2rem 1rem;text-align:center;cursor:pointer;transition:border-color 0.2s,background-color 0.2s;outline:none}
+    .img-upload-area:hover,.img-upload-area:focus{border-color:#f59e0b;background-color:rgba(245,158,11,0.03)}
+    .img-upload-area svg{margin:0 auto;color:#64748b}.img-upload-text{font-size:0.85rem;color:#94a3b8;margin-top:0.5rem;font-weight:500}
+    .img-upload-hint{font-size:0.7rem;color:#475569;margin-top:0.25rem}
+  </style>
+<link rel="stylesheet" href="../css/premium.css">
+</head>
+<body class="admin-dashboard" aria-label="Admin Control Panel">
+
+<div class="admin-wrap" role="application" aria-label="Admin Dashboard">
+
+  <!-- Sidebar -->
+  <aside class="admin-sidebar" role="navigation" aria-label="Admin Navigation">
+    <div class="sidebar-top">
+      <div style="display:flex;align-items:center;gap:0.75rem;padding:0 1rem;">
+        <img src="../images/sunny-profile.JPG" alt="" style="width:2.5rem;height:2.5rem;border-radius:0.75rem;object-fit:cover;" aria-hidden="true">
+        <div>
+          <span style="font-weight:700;font-size:0.875rem;font-family:'Space Grotesk',sans-serif;display:block;color:#f8fafc;">Admin CMS</span>
+          <span style="font-size:0.75rem;color:#fbbf24;display:block;">Sunny Thakur Lohar</span>
+        </div>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-label">Main Menu</div>
+        <button class="nav-item active" data-page="dashboard" onclick="showPage('dashboard')" aria-current="page">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Dashboard
+        </button>
+        <button class="nav-item" data-page="projects" onclick="showPage('projects')">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          Projects &amp; Gallery
+        </button>
+        <button class="nav-item" data-page="services" onclick="showPage('services')">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          Services &amp; Skills
+        </button>
+        <button class="nav-item" data-page="messages" onclick="showPage('messages')">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Contact Messages
+          <span id="unreadBadge" style="margin-left:auto;background-color:#dc2626;color:#fff;font-size:0.65rem;font-weight:700;padding:0.125rem 0.5rem;border-radius:9999px;display:none;">0</span>
+        </button>
+        <button class="nav-item" data-page="reviews" onclick="showPage('reviews')">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Reviews &amp; Ratings
+        </button>
+        <button class="nav-item" data-page="settings" onclick="showPage('settings')">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Website Settings
+        </button>
+      </div>
+    </div>
+
+    <div class="sidebar-bottom">
+      <a href="../index.html" target="_blank" style="display:flex;align-items:center;gap:0.75rem;padding:0.75rem 1rem;border-radius:0.75rem;color:#94a3b8;font-size:0.875rem;font-weight:500;transition:background-color 0.2s;text-decoration:none;">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          View Live Site
+        </a>
+      <button class="sign-out-btn" onclick="signOut()" aria-label="Sign out of admin panel">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Sign Out
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="admin-main" role="main" aria-label="Admin content area">
+    <header class="admin-header">
+      <h1 id="pageTitle" style="font-size:1.25rem;font-weight:700;font-family:'Space Grotesk',sans-serif;color:#f8fafc;">Dashboard Overview</h1>
+      <div style="display:flex;align-items:center;gap:1rem;">
+        <span style="font-size:0.75rem;font-weight:600;padding:0.25rem 0.75rem;border-radius:9999px;background-color:rgba(245,158,11,0.1);color:#fbbf24;border:1px solid rgba(245,158,11,0.3);">Admin Role: Active</span>
+      </div>
+    </header>
+
+    <div class="admin-content" id="pageContent"></div>
+  </div>
+</div>
+
+<!-- Modal Overlay -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h2 class="modal-title" id="modalTitle">Modal</h2>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<!-- Toast Notification -->
+<div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+<script src="auth.js"></script>
+<script>
+(function() {
+  var session = localStorage.getItem('sunny_admin_session');
+  if (!session) { window.location.href = 'login.html'; }
+})();
+
+function signOut() {
+  localStorage.removeItem('sunny_admin_session');
+  window.location.href = 'login.html';
+}
+
+function toast(msg, type) {
+  var el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'toast toast-' + (type || 'success');
+  setTimeout(function() { el.classList.add('show'); }, 10);
+  setTimeout(function() { el.classList.remove('show'); }, 3500);
+}
+
+function openModal(title, bodyHTML) {
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalBody').innerHTML = bodyHTML;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.getElementById('modalOverlay').focus();
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+}
+
+document.getElementById('modalOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeModal();
+});
+
+var pages = {};
+
+// ---------- Data Utils ----------
+function getProjects() {
+  return JSON.parse(localStorage.getItem('sunny_cms_projects') || '[]');
+}
+function saveProjects(data) {
+  localStorage.setItem('sunny_cms_projects', JSON.stringify(data));
+}
+function getServices() {
+  var def = [
+    { id: 1, title: 'General Construction', desc: 'Residential and commercial construction, including new builds, extensions, and structural modifications.', icon: 'building' },
+    { id: 2, title: 'Roofing & Repairs', desc: 'Complete roofing solutions from minor repairs to full replacements, flat roofs, pitched roofs, and emergency leak fixes. Using premium materials.', icon: 'shield' },
+    { id: 3, title: 'Plumbing & Heating', desc: 'Certified plumbing and heating services including boiler installation, radiator fitting, pipework, bathroom suites, and emergency call-outs.', icon: 'droplet' },
+    { id: 4, title: 'Electrical & Lighting', desc: 'Full electrical services from rewiring and fuse board upgrades to smart home lighting, outdoor lighting, and inspection testing.', icon: 'zap' },
+    { id: 5, title: 'Kitchen & Bathroom Fitting', desc: 'Complete kitchen and bathroom installations including tiling, cabinetry, worktop fitting, sanitary ware, and luxury finishes.', icon: 'grid' },
+    { id: 6, title: 'Painting & Decorating', desc: 'Professional interior and exterior painting, wallpapering, plastering, and decorative finishes. Premium trade paints used throughout.', icon: 'brush' }
+  ];
+  return JSON.parse(localStorage.getItem('sunny_cms_services') || JSON.stringify(def));
+}
+function saveServices(data) {
+  localStorage.setItem('sunny_cms_services', JSON.stringify(data));
+}
+function getMessages() {
+  return JSON.parse(localStorage.getItem('sunny_contact_messages') || '[]');
+}
+function saveMessages(data) {
+  localStorage.setItem('sunny_contact_messages', JSON.stringify(data));
+}
+function getSettings() {
+  var def = { siteName: 'Sunny Thakur Lohar', tagline: 'London-based multi-skilled constructor — Available for projects now', email: 'sunnyrs839@gmail.com', phone: '+44 7833 903546', whatsapp: '447833903546' };
+  return JSON.parse(localStorage.getItem('sunny_cms_settings') || JSON.stringify(def));
+}
+function saveSettings(data) {
+  localStorage.setItem('sunny_cms_settings', JSON.stringify(data));
+}
+
+// ---------- Page Renderers ----------
+pages.dashboard = function() {
+  document.getElementById('pageTitle').textContent = 'Dashboard Overview';
+  var projs = getProjects();
+  var msgs = getMessages();
+  var unread = msgs.filter(function(m) { return !m.read; }).length;
+  document.getElementById('pageContent').innerHTML =
+    '<div class="stat-grid">' +
+      '<div class="stat-card"><div class="stat-label">Projects Published</div><div class="stat-value">' + projs.length + '</div><div class="stat-change" style="color:#94a3b8;">Managed via CMS</div></div>' +
+      '<div class="stat-card"><div class="stat-label">Contact Messages</div><div class="stat-value">' + msgs.length + '</div><div class="stat-change" style="color:' + (unread ? '#fbbf24' : '#4ade80') + ';">' + unread + ' unread message' + (unread !== 1 ? 's' : '') + '</div></div>' +
+      '<div class="stat-card"><div class="stat-label">Services Listed</div><div class="stat-value">' + getServices().length + '</div><div class="stat-change" style="color:#94a3b8;">Fully managed</div></div>' +
+      '<div class="stat-card"><div class="stat-label">Site Status</div><div class="stat-value" style="color:#4ade80;">Live</div><div class="stat-change" style="color:#94a3b8;">Static HTML &middot; UK Hosted</div></div>' +
+    '</div>' +
+    '<div class="card" style="margin-top:2rem;"><div class="card-title">Quick Actions</div>' +
+    '<div style="display:grid;grid-template-columns:1fr;gap:1rem;" class="stat-grid">' +
+      '<button class="btn btn-primary" onclick="showPage(\'projects\')" style="justify-content:center;">Manage Projects &amp; Gallery</button>' +
+      '<button class="btn btn-secondary" onclick="showPage(\'messages\')" style="justify-content:center;">View Contact Messages' + (unread ? ' (' + unread + ' unread)' : '') + '</button>' +
+      '<button class="btn btn-secondary" onclick="showPage(\'services\')" style="justify-content:center;">Manage Services &amp; Skills</button>' +
+    '</div></div>';
+};
+
+// ---------- Projects Page ----------
+pages.projects = function() {
+  document.getElementById('pageTitle').textContent = 'Projects & Gallery';
+  var projs = getProjects();
+  var rows = projs.map(function(p, i) {
+    var catBadge = p.category === 'before-after' ? 'Before & After' :
+                   p.category === 'commercial' ? 'Commercial' :
+                   p.category === 'residential' ? 'Residential' : p.category || 'General';
+    return '<tr>' +
+      '<td>' + (i + 1) + '</td>' +
+      '<td class="truncate">' + escapeHtml(p.title) + '</td>' +
+      '<td><span class="badge badge-amber">' + escapeHtml(catBadge) + '</span></td>' +
+      '<td class="msg-preview">' + escapeHtml((p.desc || '').substring(0, 60)) + '</td>' +
+      '<td><span class="badge ' + (p.active !== false ? 'badge-green' : 'badge-slate') + '">' + (p.active !== false ? 'Active' : 'Hidden') + '</span></td>' +
+      '<td><div class="flex gap-2" style="justify-content:flex-end;">' +
+        '<button class="btn btn-sm btn-secondary" onclick="editProject(' + p.id + ')" aria-label="Edit project ' + escapeAttr(p.title) + '">Edit</button>' +
+        '<button class="btn btn-sm btn-danger" onclick="deleteProject(' + p.id + ')" aria-label="Delete project ' + escapeAttr(p.title) + '">Delete</button>' +
+      '</div></td></tr>';
+  }).join('');
+  document.getElementById('pageContent').innerHTML =
+    '<div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.5rem;">' +
+      '<button class="btn btn-primary" onclick="addProject()" aria-label="Add new project"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add New Project</button>' +
+      '<button class="btn btn-secondary" onclick="exportProjects()" aria-label="Export projects as JSON">Export JSON</button>' +
+    '</div>' +
+    '<div class="card">' +
+    (projs.length ?
+    '<div class="table-wrap"><table class="table" role="table" aria-label="Projects list"><thead><tr><th>#</th><th>Title</th><th>Category</th><th>Description</th><th>Status</th><th style="text-align:right;">Actions</th></tr></thead><tbody>' + rows + '</tbody></table></div>' :
+    '<div class="empty-state"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>' +
+    '<p>No projects yet. Click "Add New Project" to get started.</p></div>') +
+    '</div>';
+};
+
+function escapeHtml(s) {
+  if (!s) return '';
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');
+}
+function escapeAttr(s) { return String(s || '').replace(/"/g,'&quot;').replace(/&/g,'&amp;'); }
+
+function addProject() {
+  openModal('Add New Project',
+    '<form id="projectForm" onsubmit="saveProject(event)">' +
+    '<div class="form-group"><label class="form-label" for="projTitle">Project Title</label><input id="projTitle" class="form-input" required aria-required="true" placeholder="e.g. Luxury Kitchen Renovation"></div>' +
+    '<div class="form-group"><label class="form-label" for="projCategory">Category</label><select id="projCategory" class="form-select"><option value="residential">Residential</option><option value="commercial">Commercial</option><option value="before-after">Before & After</option><option value="general">General</option></select></div>' +
+    '<div class="form-group"><label class="form-label" for="projDesc">Description</label><textarea id="projDesc" class="form-input form-textarea" required aria-required="true" placeholder="Describe the project..."></textarea></div>' +
+    '<div class="form-group"><label class="form-label">Project Image</label>' +
+      '<div class="img-upload-area" id="imgUploadArea" tabindex="0" role="button" aria-label="Click to upload or paste an image" title="Click to upload or paste an image">' +
+        '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>' +
+        '<div class="img-upload-text">Click to upload or paste image</div>' +
+        '<div class="img-upload-hint">Supports JPG, PNG, WEBP</div>' +
+      '</div>' +
+      '<input type="file" id="projImageFile" accept="image/*" style="display:none">' +
+      '<input id="projImage" class="form-input" placeholder="Or enter image URL directly" style="margin-top:0.5rem;">' +
+    '</div>' +
+    '<div class="form-group"><label class="form-label" for="projUrl">Project URL (optional)</label><input id="projUrl" class="form-input" placeholder="https://example.com/project"></div>' +
+    '<div class="modal-actions"><button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button><button type="submit" class="btn btn-primary">Save Project</button></div></form>');
+  setupImageUpload();
+}
+
+function setupImageUpload() {
+  var area = document.getElementById('imgUploadArea');
+  var fileInput = document.getElementById('projImageFile');
+  var urlInput = document.getElementById('projImage');
+  if (!area) return;
+  area.addEventListener('click', function() { fileInput.click(); });
+  fileInput.addEventListener('change', function(e) {
+    var file = e.target.files[0];
+    if (!file) return;
+    if (file.size > 5 * 1024 * 1024) { toast('Image too large. Max 5MB.', 'error'); return; }
+    var reader = new FileReader();
+    reader.onload = function(ev) {
+      urlInput.value = ev.target.result;
+      area.innerHTML = '<img src="' + ev.target.result + '" alt="Preview" style="max-width:100%;max-height:160px;border-radius:0.5rem;object-fit:cover;">';
+      area.style.borderColor = '#22c55e';
+      area.style.backgroundColor = 'rgba(34,197,94,0.05)';
+    };
+    reader.readAsDataURL(file);
+  });
+  area.addEventListener('paste', function(e) {
+    var items = (e.clipboardData || e.originalEvent.clipboardData).items;
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].type.indexOf('image') === 0) {
+        var blob = items[i].getAsFile();
+        if (blob.size > 5 * 1024 * 1024) { toast('Image too large. Max 5MB.', 'error'); return; }
+        var reader = new FileReader();
+        reader.onload = function(ev) {
+          urlInput.value = ev.target.result;
+          area.innerHTML = '<img src="' + ev.target.result + '" alt="Preview" style="max-width:100%;max-height:160px;border-radius:0.5rem;object-fit:cover;">';
+          area.style.borderColor = '#22c55e';
+          area.style.backgroundColor = 'rgba(34,197,94,0.05)';
+          toast('Image pasted from clipboard!');
+        };
+        reader.readAsDataURL(blob);
+        break;
+      }
+    }
+  });
+  area.addEventListener('dragover', function(e) { e.preventDefault(); area.style.borderColor = '#f59e0b'; area.style.backgroundColor = 'rgba(245,158,11,0.05)'; });
+  area.addEventListener('dragleave', function() { area.style.borderColor = '#334155'; area.style.backgroundColor = ''; });
+  area.addEventListener('drop', function(e) {
+    e.preventDefault();
+    area.style.borderColor = '#334155'; area.style.backgroundColor = '';
+    var file = e.dataTransfer.files[0];
+    if (!file || file.type.indexOf('image') === -1) return;
+    if (file.size > 5 * 1024 * 1024) { toast('Image too large. Max 5MB.', 'error'); return; }
+    var reader = new FileReader();
+    reader.onload = function(ev) {
+      urlInput.value = ev.target.result;
+      area.innerHTML = '<img src="' + ev.target.result + '" alt="Preview" style="max-width:100%;max-height:160px;border-radius:0.5rem;object-fit:cover;">';
+      area.style.borderColor = '#22c55e';
+      area.style.backgroundColor = 'rgba(34,197,94,0.05)';
+      toast('Image dropped!');
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function saveProject(e) {
+  e.preventDefault();
+  var title = document.getElementById('projTitle').value.trim();
+  if (!title) { toast('Please enter a project title.', 'error'); return; }
+  var projs = getProjects();
+  var maxId = projs.reduce(function(m, p) { return p.id > m ? p.id : m; }, 0);
+  projs.push({
+    id: maxId + 1,
+    title: title,
+    category: document.getElementById('projCategory').value,
+    desc: document.getElementById('projDesc').value.trim(),
+    image: document.getElementById('projImage').value.trim(),
+    url: document.getElementById('projUrl').value.trim(),
+    active: true,
+    date: new Date().toISOString()
+  });
+  saveProjects(projs);
+  closeModal();
+  toast('Project "' + title + '" added successfully!');
+  pages.projects();
+}
+
+function editProject(id) {
+  var projs = getProjects();
+  var p = projs.find(function(x) { return x.id === id; });
+  if (!p) return;
+  var imgPreview = p.image ? '<img src="' + escapeAttr(p.image) + '" alt="Current image" style="max-width:100%;max-height:160px;border-radius:0.5rem;object-fit:cover;">' : '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><div class="img-upload-text">Click to upload or paste image</div><div class="img-upload-hint">Supports JPG, PNG, WEBP</div>';
+  openModal('Edit Project',
+    '<form id="projectForm" onsubmit="updateProject(event, ' + id + ')">' +
+    '<div class="form-group"><label class="form-label" for="projTitle">Project Title</label><input id="projTitle" class="form-input" value="' + escapeAttr(p.title) + '" required aria-required="true"></div>' +
+    '<div class="form-group"><label class="form-label" for="projCategory">Category</label><select id="projCategory" class="form-select">' +
+      ['residential','commercial','before-after','general'].map(function(c) { return '<option value="' + c + '"' + (p.category === c ? ' selected' : '') + '>' + c.charAt(0).toUpperCase() + c.slice(1).replace('-',' & ') + '</option>'; }).join('') +
+    '</select></div>' +
+    '<div class="form-group"><label class="form-label" for="projDesc">Description</label><textarea id="projDesc" class="form-input form-textarea" required aria-required="true">' + escapeHtml(p.desc) + '</textarea></div>' +
+    '<div class="form-group"><label class="form-label">Project Image</label>' +
+      '<div class="img-upload-area" id="imgUploadArea" tabindex="0" role="button" aria-label="Click to upload or paste an image" title="Click to upload or paste an image">' + imgPreview + '</div>' +
+      '<input type="file" id="projImageFile" accept="image/*" style="display:none">' +
+      '<input id="projImage" class="form-input" value="' + escapeAttr(p.image || '') + '" placeholder="Or enter image URL directly" style="margin-top:0.5rem;">' +
+    '</div>' +
+    '<div class="form-group"><label class="form-label" for="projUrl">Project URL</label><input id="projUrl" class="form-input" value="' + escapeAttr(p.url || '') + '"></div>' +
+    '<div class="form-group"><div class="flex items-center gap-2"><input type="checkbox" id="projActive" ' + (p.active !== false ? 'checked' : '') + ' style="width:1rem;height:1rem;"><label class="form-label" for="projActive" style="margin-bottom:0;">Active / Visible</label></div></div>' +
+    '<div class="modal-actions"><button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button><button type="submit" class="btn btn-primary">Update Project</button></div></form>');
+  setupImageUpload();
+}
+
+function updateProject(e, id) {
+  e.preventDefault();
+  var projs = getProjects();
+  var p = projs.find(function(x) { return x.id === id; });
+  if (!p) return;
+  p.title = document.getElementById('projTitle').value.trim();
+  p.category = document.getElementById('projCategory').value;
+  p.desc = document.getElementById('projDesc').value.trim();
+  p.image = document.getElementById('projImage').value.trim();
+  p.url = document.getElementById('projUrl').value.trim();
+  p.active = document.getElementById('projActive').checked;
+  saveProjects(projs);
+  closeModal();
+  toast('Project "' + p.title + '" updated!');
+  pages.projects();
+}
+
+function deleteProject(id) {
+  var projs = getProjects();
+  var p = projs.find(function(x) { return x.id === id; });
+  if (!p) return;
+  openModal('Delete Project',
+    '<p style="color:#94a3b8;margin-bottom:1rem;">Are you sure you want to delete "<strong style="color:#f8fafc;">' + escapeHtml(p.title) + '</strong>"? This cannot be undone.</p>' +
+    '<div class="modal-actions"><button class="btn btn-secondary" onclick="closeModal()">Cancel</button><button class="btn btn-danger" onclick="confirmDeleteProject(' + id + ')">Yes, Delete</button></div>');
+}
+
+function confirmDeleteProject(id) {
+  var projs = getProjects();
+  var title = projs.find(function(x) { return x.id === id; }).title;
+  saveProjects(projs.filter(function(x) { return x.id !== id; }));
+  closeModal();
+  toast('Project "' + title + '" deleted.');
+  pages.projects();
+}
+
+function exportProjects() {
+  var data = JSON.stringify(getProjects(), null, 2);
+  var blob = new Blob([data], {type:'application/json'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'sunny-projects.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast('Projects exported as JSON!');
+}
+
+// ---------- Services Page ----------
+pages.services = function() {
+  document.getElementById('pageTitle').textContent = 'Services & Skills';
+  var svcs = getServices();
+  var rows = svcs.map(function(s) {
+    return '<tr>' +
+      '<td>' + s.id + '</td>' +
+      '<td class="truncate">' + escapeHtml(s.title) + '</td>' +
+      '<td class="msg-preview">' + escapeHtml((s.desc || '').substring(0, 80)) + '</td>' +
+      '<td><div class="flex gap-2" style="justify-content:flex-end;">' +
+        '<button class="btn btn-sm btn-secondary" onclick="editService(' + s.id + ')" aria-label="Edit service ' + escapeAttr(s.title) + '">Edit</button>' +
+        '<button class="btn btn-sm btn-danger" onclick="deleteService(' + s.id + ')" aria-label="Delete service ' + escapeAttr(s.title) + '">Delete</button>' +
+      '</div></td></tr>';
+  }).join('');
+  document.getElementById('pageContent').innerHTML =
+    '<div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.5rem;">' +
+      '<button class="btn btn-primary" onclick="addService()" aria-label="Add new service"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add Service</button>' +
+      '<button class="btn btn-secondary" onclick="resetServices()" aria-label="Reset services to defaults">Reset to Defaults</button>' +
+    '</div>' +
+    '<div class="card">' +
+    '<div class="table-wrap"><table class="table" role="table" aria-label="Services list"><thead><tr><th>#</th><th>Title</th><th>Description</th><th style="text-align:right;">Actions</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+    '</div>';
+};
+
+function addService() {
+  openModal('Add New Service',
+    '<form id="serviceForm" onsubmit="saveService(event)">' +
+    '<div class="form-group"><label class="form-label" for="svcTitle">Service Title</label><input id="svcTitle" class="form-input" required aria-required="true" placeholder="e.g. Plumbing & Heating"></div>' +
+    '<div class="form-group"><label class="form-label" for="svcDesc">Description</label><textarea id="svcDesc" class="form-input form-textarea" required aria-required="true" placeholder="Describe this service..."></textarea></div>' +
+    '<div class="form-group"><label class="form-label" for="svcIcon">Icon Name</label><input id="svcIcon" class="form-input" placeholder="building, shield, droplet, zap, grid, brush"></div>' +
+    '<div class="modal-actions"><button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button><button type="submit" class="btn btn-primary">Save Service</button></div></form>');
+}
+
+function saveService(e) {
+  e.preventDefault();
+  var title = document.getElementById('svcTitle').value.trim();
+  if (!title) { toast('Please enter a project title.', 'error'); return; }
+  var svcs = getServices();
+  var maxId = svcs.reduce(function(m, s) { return s.id > m ? s.id : m; }, 0);
+  svcs.push({ id: maxId + 1, title: title, desc: document.getElementById('svcDesc').value.trim(), icon: document.getElementById('svcIcon').value.trim() || 'building' });
+  saveServices(svcs);
+  closeModal();
+  toast('Service "' + title + '" added!');
+  pages.services();
+}
+
+function editService(id) {
+  var svcs = getServices();
+  var s = svcs.find(function(x) { return x.id === id; });
+  if (!s) return;
+  openModal('Edit Service',
+    '<form id="serviceForm" onsubmit="updateService(event, ' + id + ')">' +
+    '<div class="form-group"><label class="form-label" for="svcTitle">Service Title</label><input id="svcTitle" class="form-input" value="' + escapeAttr(s.title) + '" required aria-required="true"></div>' +
+    '<div class="form-group"><label class="form-label" for="svcDesc">Description</label><textarea id="svcDesc" class="form-input form-textarea" required aria-required="true">' + escapeHtml(s.desc) + '</textarea></div>' +
+    '<div class="form-group"><label class="form-label" for="svcIcon">Icon Name</label><input id="svcIcon" class="form-input" value="' + escapeAttr(s.icon || '') + '"></div>' +
+    '<div class="modal-actions"><button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button><button type="submit" class="btn btn-primary">Update Service</button></div></form>');
+}
+
+function updateService(e, id) {
+  e.preventDefault();
+  var svcs = getServices();
+  var s = svcs.find(function(x) { return x.id === id; });
+  if (!s) return;
+  s.title = document.getElementById('svcTitle').value.trim();
+  s.desc = document.getElementById('svcDesc').value.trim();
+  s.icon = document.getElementById('svcIcon').value.trim();
+  saveServices(svcs);
+  closeModal();
+  toast('Service "' + s.title + '" updated!');
+  pages.services();
+}
+
+function deleteService(id) {
+  var svcs = getServices();
+  var s = svcs.find(function(x) { return x.id === id; });
+  if (!s) return;
+  openModal('Delete Service',
+    '<p style="color:#94a3b8;margin-bottom:1rem;">Are you sure you want to delete "<strong style="color:#f8fafc;">' + escapeHtml(s.title) + '</strong>"? This cannot be undone.</p>' +
+    '<div class="modal-actions"><button class="btn btn-secondary" onclick="closeModal()">Cancel</button><button class="btn btn-danger" onclick="confirmDeleteService(' + id + ')">Yes, Delete</button></div>');
+}
+
+function confirmDeleteService(id) {
+  var svcs = getServices();
+  var s = svcs.find(function(x) { return x.id === id; });
+  if (!s) return;
+  svcs = svcs.filter(function(x) { return x.id !== id; });
+  saveServices(svcs);
+  closeModal();
+  toast('Service "' + s.title + '" deleted.');
+  pages.services();
+}
+
+function resetServices() {
+  localStorage.removeItem('sunny_cms_services');
+  toast('Services reset to defaults!');
+  pages.services();
+}
+
+// ---------- Messages Page ----------
+pages.messages = function() {
+  document.getElementById('pageTitle').textContent = 'Contact Messages';
+  var msgs = getMessages();
+  var unreadCount = msgs.filter(function(m) { return !m.read; }).length;
+  var badge = document.getElementById('unreadBadge');
+  if (unreadCount > 0) { badge.textContent = unreadCount; badge.style.display = 'inline'; }
+  else { badge.style.display = 'none'; }
+  var rows = msgs.map(function(m) {
+    var dateStr = m.date ? new Date(m.date).toLocaleDateString('en-GB', {day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}) : '';
+    var unreadClass = m.read ? '' : ' unread-row';
+    return '<tr class="' + unreadClass + '" onclick="viewMessage(' + m.id + ')" style="cursor:pointer;">' +
+      '<td>' + (m.read ? '' : '<span class="unread-dot" aria-label="Unread"></span>') + '</td>' +
+      '<td>' + escapeHtml(m.name) + '</td>' +
+      '<td class="truncate">' + escapeHtml(m.email) + '</td>' +
+      '<td>' + escapeHtml(m.subject || '') + '</td>' +
+      '<td class="msg-preview">' + escapeHtml((m.message || '').substring(0, 50)) + '</td>' +
+      '<td style="font-size:0.75rem;color:#64748b;white-space:nowrap;">' + dateStr + '</td>' +
+      '<td><div class="flex gap-2" style="justify-content:flex-end;">' +
+        '<button class="btn btn-sm ' + (m.read ? 'btn-secondary' : 'btn-primary') + '" onclick="event.stopPropagation();toggleRead(' + m.id + ')" aria-label="' + (m.read ? 'Mark as unread' : 'Mark as read') + '">' + (m.read ? 'Unread' : 'Read') + '</button>' +
+        '<button class="btn btn-sm btn-danger" onclick="event.stopPropagation();deleteMessage(' + m.id + ')" aria-label="Delete message">Delete</button>' +
+      '</div></td></tr>';
+  }).join('');
+  document.getElementById('pageContent').innerHTML =
+    '<div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.5rem;">' +
+      '<span style="font-size:0.8rem;color:#94a3b8;padding:0.5rem 0;"><strong style="color:#f8fafc;">' + msgs.length + '</strong> total messages, <strong style="color:#fbbf24;">' + unreadCount + '</strong> unread</span>' +
+      (msgs.length ? '<button class="btn btn-danger btn-sm" onclick="clearAllMessages()" style="margin-left:auto;" aria-label="Delete all messages">Clear All</button>' : '') +
+    '</div>' +
+    '<div class="card">' +
+    (msgs.length ?
+    '<div class="table-wrap"><table class="table" role="table" aria-label="Contact messages"><thead><tr><th style="width:30px;"></th><th>Name</th><th>Email</th><th>Subject</th><th>Message</th><th>Date</th><th style="text-align:right;">Actions</th></tr></thead><tbody>' + rows + '</tbody></table></div>' :
+    '<div class="empty-state"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>' +
+    '<p>No contact messages yet.</p></div>') +
+    '</div>';
+};
+
+function viewMessage(id) {
+  var msgs = getMessages();
+  var m = msgs.find(function(x) { return x.id === id; });
+  if (!m) return;
+  if (!m.read) { m.read = true; saveMessages(msgs); pages.messages(); }
+  var dateStr = m.date ? new Date(m.date).toLocaleString('en-GB') : '';
+  var statusBadge = m.read ? '<span class="badge badge-slate">Read</span>' : '<span class="badge badge-amber">Unread</span>';
+  openModal('Message from ' + escapeHtml(m.name),
+    '<div style="margin-bottom:1rem;display:flex;gap:0.75rem;flex-wrap:wrap;font-size:0.8rem;">' +
+      '<span style="color:#94a3b8;">' + dateStr + '</span>' + statusBadge +
+    '</div>' +
+    '<div style="margin-bottom:1rem;"><span style="color:#64748b;font-size:0.75rem;">From:</span><br><strong style="color:#f8fafc;">' + escapeHtml(m.name) + '</strong> <span style="color:#94a3b8;">&lt;' + escapeHtml(m.email) + '&gt;</span></div>' +
+    (m.phone ? '<div style="margin-bottom:1rem;"><span style="color:#64748b;font-size:0.75rem;">Phone:</span><br><span style="color:#f8fafc;">' + escapeHtml(m.phone) + '</span></div>' : '') +
+    '<div style="margin-bottom:1rem;"><span style="color:#64748b;font-size:0.75rem;">Subject:</span><br><span style="color:#f8fafc;font-weight:600;">' + escapeHtml(m.subject || '(no subject)') + '</span></div>' +
+    '<div style="margin-bottom:1rem;"><span style="color:#64748b;font-size:0.75rem;">Message:</span></div>' +
+    '<div style="background-color:#0f172a;border:1px solid #334155;border-radius:0.75rem;padding:1rem;color:#cbd5e1;font-size:0.875rem;line-height:1.6;white-space:pre-wrap;">' + escapeHtml(m.message) + '</div>' +
+    '<div class="modal-actions"><button class="btn btn-secondary" onclick="closeModal()">Close</button>' +
+    '<button class="btn btn-danger" onclick="deleteMessage(' + m.id + ');closeModal();">Delete Message</button></div>');
+}
+
+function toggleRead(id) {
+  var msgs = getMessages();
+  var m = msgs.find(function(x) { return x.id === id; });
+  if (!m) return;
+  m.read = !m.read;
+  saveMessages(msgs);
+  toast(m.read ? 'Marked as read' : 'Marked as unread');
+  pages.messages();
+}
+
+function deleteMessage(id) {
+  var msgs = getMessages();
+  saveMessages(msgs.filter(function(x) { return x.id !== id; }));
+  toast('Message deleted.');
+  pages.messages();
+}
+
+function clearAllMessages() {
+  if (confirm('Delete all messages? This cannot be undone.')) {
+    localStorage.removeItem('sunny_contact_messages');
+    toast('All messages cleared.');
+    pages.messages();
+  }
+}
+
+// ---------- Reviews Page ----------
+pages.reviews = function() {
+  document.getElementById('pageTitle').textContent = 'Reviews & Ratings';
+  var reviews = JSON.parse(localStorage.getItem('sunny_reviews') || '[]');
+  var total = reviews.length;
+  var avg = total ? (reviews.reduce(function(s, r) { return s + r.rating; }, 0) / total) : 0;
+  avg = Math.round(avg * 10) / 10;
+  var breakdown = {5:0,4:0,3:0,2:0,1:0};
+  reviews.forEach(function(r) { if (breakdown[r.rating] !== undefined) breakdown[r.rating]++; });
+
+  function stars(r, size) {
+    var h = '';
+    for (var i = 1; i <= 5; i++) {
+      var c = i <= r ? '#f59e0b' : '#334155';
+      h += '<svg xmlns="http://www.w3.org/2000/svg" width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="' + c + '" stroke="' + c + '" stroke-width="1" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+    }
+    return h;
+  }
+
+  var breakdownHtml = '';
+  for (var i = 5; i >= 1; i--) {
+    var pct = total ? (breakdown[i] / total * 100) : 0;
+    breakdownHtml += '<div style="display:flex;align-items:center;gap:0.5rem;font-size:0.75rem;color:#94a3b8;margin-bottom:0.25rem;"><span>' + i + ' star</span><div style="flex:1;height:6px;border-radius:9999px;background:#334155;overflow:hidden;"><div style="height:100%;width:' + pct + '%;background:linear-gradient(90deg,#f59e0b,#d97706);border-radius:9999px;"></div></div><span style="color:#e2e8f0;font-weight:600;">' + breakdown[i] + '</span></div>';
+  }
+
+  var rows = reviews.slice().reverse().map(function(r, idx) {
+    var dateStr = r.date ? new Date(r.date).toLocaleDateString('en-GB', {day:'numeric',month:'short',year:'numeric'}) : '';
+    return '<tr><td>' + (idx + 1) + '</td><td style="font-weight:600;color:#f8fafc;">' + escapeHtml(r.name) + '</td><td>' + (r.service ? '<span class="badge badge-amber">' + escapeHtml(r.service) + '</span>' : '') + '</td><td>' + stars(r.rating, 14) + '</td><td class="msg-preview">' + escapeHtml((r.text || '').substring(0, 80)) + '</td><td style="font-size:0.75rem;color:#64748b;white-space:nowrap;">' + dateStr + '</td><td><button class="btn btn-sm btn-danger" onclick="deleteReview(' + idx + ')" aria-label="Delete review">Delete</button></td></tr>';
+  }).join('');
+
+  document.getElementById('pageContent').innerHTML =
+    '<div style="display:grid;grid-template-columns:1fr;gap:1.5rem;margin-bottom:2rem;" class="stat-grid">' +
+      '<div class="stat-card"><div class="stat-label">Average Rating</div><div class="stat-value" style="color:#fbbf24;">' + (avg || '0.0') + '</div><div style="margin-top:0.25rem;">' + stars(Math.round(avg), 16) + '</div></div>' +
+      '<div class="stat-card"><div class="stat-label">Total Reviews</div><div class="stat-value">' + total + '</div></div>' +
+      '<div class="stat-card"><div class="stat-label">5-Star Reviews</div><div class="stat-value" style="color:#4ade80;">' + breakdown[5] + '</div></div>' +
+      '<div class="stat-card" style="grid-column:1/-1;"><div class="stat-label">Rating Breakdown</div><div style="margin-top:0.75rem;">' + breakdownHtml + '</div></div>' +
+    '</div>' +
+    '<div class="card"><div class="card-title">All Reviews</div>' +
+    (total ? '<div class="table-wrap"><table class="table" role="table"><thead><tr><th>#</th><th>Name</th><th>Service</th><th>Rating</th><th>Review</th><th>Date</th><th style="text-align:right;">Actions</th></tr></thead><tbody>' + rows + '</tbody></table></div>' :
+    '<div class="empty-state"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><p>No reviews yet.</p></div>') +
+    '</div>';
+};
+
+function deleteReview(idx) {
+  var reviews = JSON.parse(localStorage.getItem('sunny_reviews') || '[]');
+  var rev = reviews[idx];
+  if (!rev) return;
+  if (!confirm('Delete review from "' + rev.name + '"? This cannot be undone.')) return;
+  reviews.splice(idx, 1);
+  localStorage.setItem('sunny_reviews', JSON.stringify(reviews));
+  toast('Review deleted.');
+  pages.reviews();
+}
+
+// ---------- Settings Page ----------
+pages.settings = function() {
+  document.getElementById('pageTitle').textContent = 'Website Settings';
+  var s = getSettings();
+  document.getElementById('pageContent').innerHTML =
+    '<div class="card">' +
+    '<form id="settingsForm" onsubmit="saveSettingsForm(event)">' +
+    '<div class="form-group"><label class="form-label" for="setName">Site Name</label><input id="setName" class="form-input" value="' + escapeAttr(s.siteName) + '" required aria-required="true"></div>' +
+    '<div class="form-group"><label class="form-label" for="setTagline">Tagline / Announcement</label><input id="setTagline" class="form-input" value="' + escapeAttr(s.tagline || '') + '"></div>' +
+    '<div class="form-group"><label class="form-label" for="setEmail">Contact Email</label><input id="setEmail" type="email" class="form-input" value="' + escapeAttr(s.email) + '" required aria-required="true"></div>' +
+    '<div class="form-group"><label class="form-label" for="setPhone">Phone Number</label><input id="setPhone" type="tel" class="form-input" value="' + escapeAttr(s.phone) + '" required aria-required="true"></div>' +
+    '<div class="form-group"><label class="form-label" for="setWhatsapp">WhatsApp Number</label><input id="setWhatsapp" type="tel" class="form-input" value="' + escapeAttr(s.whatsapp || '') + '"></div>' +
+    '<div class="form-group"><label class="form-label" for="setPassword">Change Admin Password</label><input id="setPassword" type="password" class="form-input" placeholder="Leave blank to keep current password" autocomplete="new-password"></div>' +
+    '<div style="padding-top:1rem;border-top:1px solid #334155;"><button type="submit" class="btn btn-primary">Save Settings</button></div>' +
+    '</form></div>';
+};
+
+async function saveSettingsForm(e) {
+  e.preventDefault();
+  var newPw = document.getElementById('setPassword').value;
+  if (newPw && newPw.length < 8) {
+    toast('Password must be at least 8 characters.', 'error');
+    return;
+  }
+  var s = getSettings();
+  s.siteName = document.getElementById('setName').value.trim();
+  s.tagline = document.getElementById('setTagline').value.trim();
+  s.email = document.getElementById('setEmail').value.trim();
+  s.phone = document.getElementById('setPhone').value.trim();
+  s.whatsapp = document.getElementById('setWhatsapp').value.trim();
+  saveSettings(s);
+  if (newPw) {
+    var creds = getStoredCredentials();
+    if (creds) {
+      creds.password = await hashPassword(newPw);
+      localStorage.setItem(ADMIN_CREDENTIALS_KEY, JSON.stringify(creds));
+    }
+  }
+  toast('Settings saved!');
+}
+
+// ---------- Page Router ----------
+function showPage(name) {
+  if (!pages[name]) return;
+  document.querySelectorAll('.nav-item').forEach(function(el) {
+    el.classList.remove('active');
+    if (el.getAttribute('data-page') === name) {
+      el.classList.add('active');
+      el.setAttribute('aria-current', 'page');
+    } else {
+      el.removeAttribute('aria-current');
+    }
+  });
+  pages[name]();
+}
+
+// Init
+showPage('dashboard');
+</script>
+</body>
+</html>

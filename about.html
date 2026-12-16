@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Sunny Thakur Lohar | Multi-Skilled Construction Professional London</title>
+  <meta name="description" content="Learn about Sunny Thakur Lohar — multi-skilled construction specialist and MBA scholar based in London.">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .about-hero{position:relative;padding:6rem 0;background:linear-gradient(135deg,#0f172a 0%,#1e293b 50%,#0f172a 100%);overflow:hidden}
+    .about-hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 30% 40%,rgba(245,158,11,0.07) 0%,transparent 50%),radial-gradient(circle at 70% 60%,rgba(245,158,11,0.04) 0%,transparent 50%);pointer-events:none}
+    .about-hero::after{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(245,158,11,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(245,158,11,0.03) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
+    .hero-badge{display:inline-flex;align-items:center;gap:0.5rem;padding:0.375rem 1rem;border-radius:9999px;font-size:0.75rem;font-weight:600;background-color:rgba(245,158,11,0.1);color:#fbbf24;border:1px solid rgba(245,158,11,0.2);margin-bottom:1.5rem}
+    .about-hero-grid{display:grid;grid-template-columns:1fr;gap:3rem;align-items:center}
+    .hero-title{font-size:clamp(2rem,4vw,3rem);font-weight:700;font-family:'Space Grotesk',sans-serif;color:#f8fafc;line-height:1.1;letter-spacing:-0.02em}
+    .hero-title span{background:linear-gradient(135deg,#fbbf24,#f59e0b,#d97706);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .hero-subtitle{font-size:1.1rem;color:#94a3b8;line-height:1.7;margin-top:1.25rem;max-width:560px}
+    .hero-image-wrap{position:relative;width:min(100%,340px);justify-self:center;align-self:center}
+    .hero-image-wrap img{display:block;width:100%;aspect-ratio:4/5;border-radius:1.5rem;object-fit:cover;box-shadow:none!important;transform:none!important}
+    .hero-image-wrap::after{content:'';position:absolute;inset:-4px;border-radius:1.75rem;border:1px solid rgba(245,158,11,0.2);pointer-events:none}
+    .hero-accent{position:absolute;bottom:-1rem;right:-1rem;width:6rem;height:6rem;border-radius:1rem;background:linear-gradient(135deg,rgba(245,158,11,0.15),rgba(245,158,11,0.05));border:1px solid rgba(245,158,11,0.15);display:flex;align-items:center;justify-content:center;font-size:2rem;pointer-events:none}
+    .hero-quick-stats{display:flex;flex-wrap:wrap;gap:2rem;margin-top:2.5rem;padding-top:2rem;border-top:1px solid rgba(71,85,105,0.4)}
+    .hero-qstat-value{font-size:1.75rem;font-weight:700;font-family:'Space Grotesk',sans-serif;color:#f8fafc}
+    .hero-qstat-label{font-size:0.75rem;color:#64748b;margin-top:0.125rem}
+
+    .bio-section{padding:6rem 0;background:#fff}
+    .bio-grid{display:grid;grid-template-columns:1fr;gap:4rem}
+    .bio-text h2{font-size:2rem;font-weight:700;font-family:'Space Grotesk',sans-serif;color:#0f172a;letter-spacing:-0.02em}
+    .bio-text h2 span{background:linear-gradient(135deg,#f59e0b,#d97706);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .bio-text p{font-size:1rem;color:#475569;line-height:1.8;margin-top:1rem}
+    .bio-signature{display:flex;align-items:center;gap:1rem;margin-top:2rem;padding-top:2rem;border-top:1px solid #e2e8f0}
+    .bio-signature img{width:3.5rem;height:3.5rem;border-radius:0.75rem;object-fit:cover}
+    .bio-signature-name{font-weight:700;font-size:1rem;color:#0f172a;font-family:'Space Grotesk',sans-serif}
+    .bio-signature-title{font-size:0.8rem;color:#64748b}
+    .mv-grid{display:grid;grid-template-columns:1fr;gap:1.5rem}
+    .mv-card{padding:2rem;border-radius:1.25rem;border:1px solid #e2e8f0;background:#fff;transition:transform 0.3s,box-shadow 0.3s}
+    .mv-card:hover{transform:translateY(-3px);box-shadow:0 20px 40px -12px rgba(0,0,0,0.1)}
+    .mv-icon{width:3rem;height:3rem;border-radius:0.75rem;display:flex;align-items:center;justify-content:center;margin-bottom:1rem}
+    .mv-icon.amber{background:linear-gradient(135deg,#fffbeb,#fef3c7);color:#d97706}
+    .mv-icon.blue{background:linear-gradient(135deg,#eff6ff,#dbeafe);color:#2563eb}
+    .mv-icon.green{background:linear-gradient(135deg,#f0fdf4,#dcfce7);color:#16a34a}
+    .mv-title{font-weight:700;font-size:1.125rem;font-family:'Space Grotesk',sans-serif;color:#0f172a}
+    .mv-desc{font-size:0.875rem;color:#64748b;line-height:1.7;margin-top:0.375rem}
+
+    .values-section{padding:5rem 0;background:#f8fafc}
+    .values-grid{display:grid;grid-template-columns:1fr;gap:1.25rem;margin-top:3rem}
+    .value-card{display:flex;align-items:flex-start;gap:1rem;padding:1.5rem;border-radius:1rem;background:#fff;border:1px solid #e2e8f0;transition:all 0.3s}
+    .value-card:hover{transform:translateX(4px);border-color:#fde68a;box-shadow:0 4px 12px rgba(245,158,11,0.08)}
+    .value-num{font-size:2rem;font-weight:700;font-family:'Space Grotesk',sans-serif;color:#f59e0b;line-height:1;min-width:2.5rem;opacity:0.4}
+    .value-title{font-weight:700;font-size:0.95rem;color:#0f172a;font-family:'Space Grotesk',sans-serif}
+    .value-desc{font-size:0.8rem;color:#64748b;line-height:1.6;margin-top:0.25rem}
+
+    .counter-section{padding:5rem 0;background:linear-gradient(135deg,#0f172a,#1e293b);position:relative;overflow:hidden}
+    .counter-section::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 50% 50%,rgba(245,158,11,0.05) 0%,transparent 50%);pointer-events:none}
+    .counter-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+    .counter-card{text-align:center;padding:2rem 1rem}
+    .counter-number{font-size:3rem;font-weight:700;font-family:'Space Grotesk',sans-serif;color:#f8fafc;line-height:1}
+    .counter-number .plus{color:#f59e0b}
+    .counter-label{font-size:0.85rem;color:#94a3b8;margin-top:0.5rem;font-weight:500}
+
+    .timeline-section{padding:6rem 0;background:#fff}
+    .timeline{position:relative;max-width:800px;margin:3rem auto 0}
+    .timeline::before{content:'';position:absolute;left:1.25rem;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,#f59e0b,#fde68a);border-radius:2px}
+    .timeline-item{position:relative;padding-left:3.5rem;padding-bottom:2.5rem}
+    .timeline-item:last-child{padding-bottom:0}
+    .timeline-dot{position:absolute;left:0.5rem;top:0.25rem;width:1.5rem;height:1.5rem;border-radius:50%;background:#fff;border:3px solid #f59e0b;display:flex;align-items:center;justify-content:center;z-index:1}
+    .timeline-dot::after{content:'';width:0.5rem;height:0.5rem;border-radius:50%;background:#f59e0b}
+    .timeline-date{display:inline-block;font-size:0.7rem;font-weight:700;padding:0.25rem 0.625rem;border-radius:9999px;background-color:#fffbeb;color:#92400e;border:1px solid #fde68a;margin-bottom:0.5rem}
+    .timeline-title{font-size:1.125rem;font-weight:700;font-family:'Space Grotesk',sans-serif;color:#0f172a}
+    .timeline-sub{font-weight:500;font-size:0.85rem;color:#f59e0b;margin-top:0.125rem}
+    .timeline-desc{font-size:0.85rem;color:#64748b;line-height:1.6;margin-top:0.375rem}
+
+    .section-header{text-align:center;max-width:650px;margin:0 auto}
+    .section-label{display:inline-flex;align-items:center;gap:0.5rem;padding:0.375rem 1rem;border-radius:9999px;font-size:0.75rem;font-weight:600;background-color:#fffbeb;color:#d97706;border:1px solid #fde68a;margin-bottom:1rem}
+    .section-title{font-size:clamp(1.75rem,3vw,2.25rem);font-weight:700;font-family:'Space Grotesk',sans-serif;color:#0f172a;line-height:1.15;letter-spacing:-0.02em}
+    .section-desc{font-size:1rem;color:#64748b;line-height:1.7;margin-top:0.75rem}
+
+    @media(min-width:768px){.about-hero-grid{grid-template-columns:1fr 1fr}.bio-grid{grid-template-columns:3fr 2fr}.mv-grid{grid-template-columns:repeat(3,1fr)}.values-grid{grid-template-columns:repeat(2,1fr)}.counter-grid{grid-template-columns:repeat(4,1fr)}}
+    @media(min-width:1024px){.values-grid{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:767px){.hero-image-wrap{display:none}.counter-number{font-size:2.25rem}}
+    @media(prefers-reduced-motion:reduce){.counter-number{transition:none!important}}
+  </style>
+<link rel="stylesheet" href="css/premium.css">
+<link rel="stylesheet" href="css/chat-widget.css">
+<script src="js/chat-widget.js" defer></script>
+</head>
+<body>
+
+<div class="min-h-screen flex flex-col" id="top">
+
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="images/sunny-profile.JPG" alt="Sunny Thakur Lohar" style="width:2.5rem;height:2.5rem;border-radius:0.5rem;object-fit:cover;box-shadow:0 4px 6px -1px rgba(0,0,0,0.1);">
+        <div>
+          <span class="nav-logo-text">Sunny Thakur Lohar</span>
+          <span class="nav-logo-sub">London Construction Professional</span>
+        </div>
+      </a>
+      <nav class="nav-desktop">
+        <a href="index.html">Home</a>
+        <a href="about.html" style="color:var(--amber-500);font-weight:700;">About</a>
+        <a href="services.html">Services</a>
+        <a href="skills.html">Skills</a>
+        <a href="experience.html">Experience</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="nav-cta">
+        <a href="tel:+447833903546" class="nav-phone">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          +44 7833 903546
+        </a>
+        <a href="contact.html" class="nav-hire">Hire Me</a>
+      </div>
+      <div class="nav-hamburger">
+        <button onclick="toggleMobileMenu()" aria-label="Toggle navigation menu">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="nav-mobile">
+      <a href="index.html" onclick="closeMobileMenu()">Home</a>
+      <a href="about.html" onclick="closeMobileMenu()">About</a>
+      <a href="services.html" onclick="closeMobileMenu()">Services</a>
+      <a href="skills.html" onclick="closeMobileMenu()">Skills</a>
+      <a href="experience.html" onclick="closeMobileMenu()">Experience</a>
+      <a href="projects.html" onclick="closeMobileMenu()">Projects</a>
+      <a href="contact.html" onclick="closeMobileMenu()">Contact</a>
+      <div class="nav-mobile-cta">
+        <a href="tel:+447833903546" class="nav-mobile-phone">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          +44 7833 903546
+        </a>
+        <a href="contact.html" onclick="closeMobileMenu()" class="nav-mobile-hire">Hire Me</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="about-hero" aria-label="About Sunny Thakur Lohar">
+    <div class="container">
+      <div class="about-hero-grid">
+        <div class="reveal">
+          <div class="hero-badge">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Professional Biography
+          </div>
+          <h1 class="hero-title">Construction Professional &amp; <span>MBA Scholar</span></h1>
+          <p class="hero-subtitle">Multi-skilled construction specialist and business scholar based in London, United Kingdom — combining hands-on trade expertise with academic rigour and operational leadership.</p>
+          <div class="hero-quick-stats">
+            <div><div class="hero-qstat-value">MBA</div><div class="hero-qstat-label">York St John University</div></div>
+            <div><div class="hero-qstat-value">BBA</div><div class="hero-qstat-label">CGPA 3.73</div></div>
+          </div>
+        </div>
+        <div class="hero-image-wrap" style="text-align:center;">
+          <img src="images/sunny-profile.JPG" alt="Sunny Thakur Lohar — Construction Professional London">
+          <div class="hero-accent" aria-hidden="true">
+            <svg class="uk-flag" width="44" height="27" viewBox="0 0 60 36" role="img" aria-label="United Kingdom flag">
+              <defs><clipPath id="ukFlagClip"><rect width="60" height="36" rx="4"/></clipPath></defs>
+              <g clip-path="url(#ukFlagClip)">
+                <rect width="60" height="36" fill="#012169"/>
+                <path d="M0 0 60 36M60 0 0 36" stroke="#fff" stroke-width="9"/>
+                <path d="M0 0 60 36M60 0 0 36" stroke="#c8102e" stroke-width="4"/>
+                <path d="M30 0v36M0 18h60" stroke="#fff" stroke-width="14"/>
+                <path d="M30 0v36M0 18h60" stroke="#c8102e" stroke-width="8"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bio + Mission/Vision -->
+  <section class="bio-section" aria-label="Professional biography">
+    <div class="container">
+      <div class="bio-grid">
+        <div class="bio-text reveal">
+          <div class="bio-kicker">How I work</div>
+          <h2>Building <span>Trust</span> Through Craft</h2>
+          <p id="aboutBio"></p>
+          <ul class="bio-highlights" aria-label="What guides my work">
+            <li>Clear communication</li>
+            <li>Careful workmanship</li>
+            <li>Practical planning</li>
+          </ul>
+          <div class="bio-signature">
+            <img src="images/sunny-profile.JPG" alt="">
+            <div>
+              <div class="bio-signature-name" id="bioName"></div>
+              <div class="bio-signature-title" id="bioTitle"></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="mv-grid reveal">
+            <div class="mv-card hover-lift">
+              <div class="mv-icon amber">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <div class="mv-title">Mission</div>
+              <div class="mv-desc">To deliver exceptional construction and building services across London — combining technical mastery, British Standards compliance, and clear client communication on every project.</div>
+            </div>
+            <div class="mv-card hover-lift">
+              <div class="mv-icon blue">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              </div>
+              <div class="mv-title">Vision</div>
+              <div class="mv-desc">To be London's most trusted multi-skilled construction professional — recognised for uncompromising quality, integrity, and a client-first approach that sets the standard in the industry.</div>
+            </div>
+            <div class="mv-card hover-lift">
+              <div class="mv-icon green">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              </div>
+              <div class="mv-title">Core Purpose</div>
+              <div class="mv-desc">Every project, large or small, receives the same dedication — meticulous planning, premium materials, skilled execution, and a finished result that stands the test of time.</div>
+            </div>
+          </div>
+
+          <div style="margin-top:1.5rem;padding:1.5rem;border-radius:1rem;background:#f8fafc;border:1px solid #e2e8f0;" class="reveal">
+            <div style="display:flex;align-items:center;gap:0.75rem;">
+              <div style="width:2.5rem;height:2.5rem;border-radius:0.75rem;background-color:#fffbeb;color:#d97706;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <div style="font-weight:700;font-size:0.875rem;color:#0f172a;">Based in London, United Kingdom</div>
+                <div style="font-size:0.75rem;color:#64748b;margin-top:0.125rem;">Available for projects across London &amp; Greater London</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:0.5rem;margin-top:1rem;flex-wrap:wrap;">
+              <a href="contact.html" style="display:inline-flex;align-items:center;gap:0.375rem;padding:0.5rem 1rem;border-radius:0.75rem;background:linear-gradient(135deg,#f59e0b,#d97706);color:#020617;font-weight:700;font-size:0.75rem;text-decoration:none;transition:opacity 0.2s;">Get a Free Quote <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+              <a href="tel:+447833903546" style="display:inline-flex;align-items:center;gap:0.375rem;padding:0.5rem 1rem;border-radius:0.75rem;background:#1e293b;color:#f8fafc;font-weight:600;font-size:0.75rem;text-decoration:none;transition:opacity 0.2s;">+44 7833 903546</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Values -->
+  <section class="values-section" aria-label="Core values">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Principles That Guide Every Project</div>
+        <h2 class="section-title">Core Values</h2>
+        <p class="section-desc">The professional standards that underpin every job, every interaction, and every finished space.</p>
+      </div>
+      <div class="values-grid">
+        <div class="value-card reveal"><div class="value-num">01</div><div><div class="value-title">Integrity &amp; Honesty</div><div class="value-desc">Transparent pricing, honest advice, and straightforward communication. Clients always know exactly what to expect.</div></div></div>
+        <div class="value-card reveal"><div class="value-num">02</div><div><div class="value-title">Craftsmanship</div><div class="value-desc">Every cut, joint, and finish executed with precision. Pride in the work shows in the final result.</div></div></div>
+        <div class="value-card reveal"><div class="value-num">03</div><div><div class="value-title">Reliability</div><div class="value-desc">Punctual, prepared, and consistent. Projects delivered on time, every time.</div></div></div>
+        <div class="value-card reveal"><div class="value-num">04</div><div><div class="value-title">Safety First</div><div class="value-desc">Full compliance with UK health and safety regulations. Every site is managed with care and diligence.</div></div></div>
+        <div class="value-card reveal"><div class="value-num">05</div><div><div class="value-title">Continuous Growth</div><div class="value-desc">Currently pursuing an MBA to blend trade mastery with business acumen — always raising the bar.</div></div></div>
+        <div class="value-card reveal"><div class="value-num">06</div><div><div class="value-title">Client Partnership</div><div class="value-desc">Your project, your vision. Sunny works collaboratively, respecting your budget, timeline, and preferences.</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education Timeline -->
+  <section class="timeline-section" aria-label="Education timeline">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">Academic &amp; Professional Journey</div>
+        <h2 class="section-title">Education &amp; Qualifications</h2>
+        <p class="section-desc">A foundation of academic excellence supporting practical trade expertise.</p>
+      </div>
+      <div class="timeline" id="educationTimeline">
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem;">
+            <div style="width:2.5rem;height:2.5rem;border-radius:0.5rem;background-color:var(--amber-500);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.25rem;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--slate-900);" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            </div>
+            <div>
+              <span style="font-weight:700;font-size:1.125rem;color:var(--white);font-family:'Space Grotesk',sans-serif;display:block;">Sunny Thakur Lohar</span>
+              <span style="font-size:0.75rem;color:var(--amber-400);font-weight:500;display:block;">Construction & Building Professional</span>
+            </div>
+          </div>
+          <p class="footer-brand-text">London-based construction, electrical, plumbing, carpentry, and fire alarm services, with a focus on clear communication and careful workmanship.</p>
+        </div>
+        <div>
+          <h3 class="footer-heading">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Sunny</a></li>
+            <li><a href="services.html">Services Offered</a></li>
+            <li><a href="skills.html">Skills & Expertise</a></li>
+            <li><a href="experience.html">Work Experience</a></li>
+            <li><a href="projects.html">Project Gallery</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Core Services</h3>
+          <ul class="footer-links">
+            <li>Builder & General Construction</li>
+            <li>Electrical Installation & Wiring</li>
+            <li>Plumbing & Pipefitting</li>
+            <li>Carpentry & Joinery</li>
+            <li>Fire Alarm Systems Specialist</li>
+            <li>Interior Design & Renovation</li>
+          </ul>
+        </div>
+        <div>
+          <div>
+            <h3 class="footer-heading" style="display:flex;align-items:center;gap:0.5rem;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--amber-400);" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Contact &amp; Social
+            </h3>
+            <ul class="footer-contact">
+              <li>
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--amber-400);flex-shrink:0;" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span>London, <strong style="color:var(--white);">United Kingdom</strong></span>
+              </li>
+              <li>
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--amber-400);flex-shrink:0;" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <a href="tel:+447833903546" style="font-weight:600;">+44 7833 903546</a>
+              </li>
+              <li>
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--amber-400);flex-shrink:0;" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <a href="mailto:sunnyrs839@gmail.com" style="font-weight:600;">sunnyrs839@gmail.com</a>
+              </li>
+            </ul>
+            <div style="margin-top:0.75rem;display:flex;gap:0.5rem;flex-wrap:wrap;">
+              <a href="tel:+447833903546" style="display:inline-flex;align-items:center;gap:0.375rem;padding:0.375rem 0.75rem;border-radius:0.5rem;background-color:#22C55E;color:white;font-size:0.7rem;font-weight:700;transition:all 0.2s;box-shadow:0 2px 8px rgba(34,197,94,0.3);" onmouseover="this.style.transform='translateY(-1px)'" onmouseout="this.style.transform=''">
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                Call Now
+              </a>
+              <a href="https://wa.me/447833903546" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:0.375rem;padding:0.375rem 0.75rem;border-radius:0.5rem;background-color:#25D366;color:white;font-size:0.7rem;font-weight:700;transition:all 0.2s;box-shadow:0 2px 8px rgba(37,211,102,0.3);" onmouseover="this.style.transform='translateY(-1px)'" onmouseout="this.style.transform=''">
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                WhatsApp
+              </a>
+            </div>
+            <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--slate-800);">
+              <p style="font-size:0.75rem;color:var(--slate-400);margin-bottom:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;">Follow Me</p>
+              <div style="display:flex;gap:0.75rem;">
+                <a href="https://www.facebook.com/sunny.thakur.928247" target="_blank" rel="noopener noreferrer" style="width:2.5rem;height:2.5rem;border-radius:0.625rem;background-color:#1877F2;display:flex;align-items:center;justify-content:center;transition:all 0.3s;box-shadow:0 4px 12px rgba(24,119,242,0.3);" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(24,119,242,0.5)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                </a>
+                <a href="https://www.instagram.com/sunnythakur1520/?hl=en" target="_blank" rel="noopener noreferrer" style="width:2.5rem;height:2.5rem;border-radius:0.625rem;background:radial-gradient(circle at 30% 110%,#ffdb58,#f58529 50%,#dd2a7b 60%,#8134af 80%,#515bd4);display:flex;align-items:center;justify-content:center;transition:all 0.3s;box-shadow:0 4px 12px rgba(221,42,123,0.3);" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(221,42,123,0.5)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                </a>
+                <a href="https://www.tiktok.com/@sunny.sharma.55?lang=en" target="_blank" rel="noopener noreferrer" style="width:2.5rem;height:2.5rem;border-radius:0.625rem;background-color:#000000;display:flex;align-items:center;justify-content:center;transition:all 0.3s;box-shadow:0 4px 12px rgba(0,0,0,0.3);" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,0.5)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="copyrightYear">2025</span> Sunny Thakur Lohar. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="admin/login.html">Admin Portal</a>
+          <a href="#top" style="display:flex;align-items:center;gap:0.25rem;">Back to Top <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  document.getElementById('aboutBio').textContent = personalInfo.bio;
+  document.getElementById('bioName').textContent = personalInfo.name;
+  document.getElementById('bioTitle').textContent = personalInfo.title;
+
+  var timeline = document.getElementById('educationTimeline');
+  var allEdu = personalInfo.education || [];
+  var allExp = personalInfo.experience || [];
+  var items = [];
+
+  allEdu.forEach(function(e) {
+    items.push({ type: 'edu', period: e.period, title: e.degree, sub: e.institution + (e.location ? ' • ' + e.location : ''), desc: e.description, extra: e.gpa });
+  });
+  allExp.slice(0, 3).forEach(function(e) {
+    items.push({ type: 'exp', period: e.period, title: e.role, sub: e.company + (e.location ? ' • ' + e.location : ''), desc: e.description || '' });
+  });
+  items.sort(function(a, b) { return a.period.localeCompare(b.period); });
+
+  var html = '';
+  items.forEach(function(item) {
+    var label = item.type === 'edu' ? 'Education' : 'Experience';
+    var extraHtml = item.extra ? '<div style="font-size:0.75rem;font-weight:700;color:#16a34a;margin-top:0.25rem;">' + item.extra + '</div>' : '';
+    html += '<div class="timeline-item reveal"><div class="timeline-dot"></div><span class="timeline-date">' + item.period + '</span><div class="timeline-title">' + item.title + '</div><div class="timeline-sub">' + item.sub + '</div>' + extraHtml + '<div class="timeline-desc">' + item.desc + '</div></div>';
+  });
+  timeline.innerHTML = html;
+
+  // Animated counters
+  var counters = document.querySelectorAll('.counter-val');
+  var counterObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        var el = entry.target;
+        var target = parseInt(el.getAttribute('data-target'), 10);
+        var current = 0;
+        var step = Math.max(1, Math.floor(target / 60));
+        var interval = setInterval(function() {
+          current += step;
+          if (current >= target) { current = target; clearInterval(interval); }
+          el.textContent = current;
+        }, 25);
+        counterObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(function(c) { counterObserver.observe(c); });
+});
+</script>
+<script src="js/premium.js"></script>
+</body>
+</html>

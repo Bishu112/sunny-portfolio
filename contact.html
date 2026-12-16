@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Sunny Thakur Lohar — London Construction Professional</title>
+  <meta name="description" content="Available for construction, building maintenance, electrical, plumbing, carpentry, and fire alarm projects across London. Get in touch today.">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    *,*::before,*::after{box-sizing:border-box}
+    :root{--amber-50:#fffbeb;--amber-100:#fef3c7;--amber-200:#fde68a;--amber-400:#fbbf24;--amber-500:#f59e0b;--amber-600:#d97706;--amber-700:#b45309;--amber-800:#92400e;--slate-50:#f8fafc;--slate-100:#f1f5f9;--slate-200:#e2e8f0;--slate-300:#cbd5e1;--slate-400:#94a3b8;--slate-500:#64748b;--slate-600:#475569;--slate-700:#334155;--slate-800:#1e293b;--slate-900:#0f172a;--green-500:#22c55e;--green-600:#16a34a;--white:#fff}
+
+    .contact-hero{position:relative;padding:6rem 0;background:linear-gradient(135deg,#0f172a 0%,#1e293b 50%,#0f172a 100%);overflow:hidden}
+    .contact-hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 25% 50%,rgba(245,158,11,0.06) 0%,transparent 50%),radial-gradient(circle at 75% 50%,rgba(245,158,11,0.04) 0%,transparent 50%);pointer-events:none}
+    .contact-hero::after{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(245,158,11,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(245,158,11,0.03) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
+    .hero-badge{display:inline-flex;align-items:center;gap:0.5rem;padding:0.375rem 1rem;border-radius:9999px;font-size:0.75rem;font-weight:600;background-color:rgba(245,158,11,0.1);color:#fbbf24;border:1px solid rgba(245,158,11,0.2);margin-bottom:1.5rem}
+    .hero-title{font-size:clamp(2.25rem,5vw,3.75rem);font-weight:700;font-family:'Space Grotesk',sans-serif;color:#f8fafc;line-height:1.1;letter-spacing:-0.02em}
+    .hero-title span{background:linear-gradient(135deg,#fbbf24,#f59e0b,#d97706);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .hero-desc{font-size:1.125rem;color:#94a3b8;line-height:1.7;max-width:600px;margin-top:1.25rem}
+    .hero-stats{display:flex;flex-wrap:wrap;gap:2rem;margin-top:2.5rem;padding-top:2rem;border-top:1px solid rgba(71,85,105,0.4)}
+    .hero-stat-value{font-size:1.75rem;font-weight:700;font-family:'Space Grotesk',sans-serif;color:#f8fafc}
+    .hero-stat-label{font-size:0.8rem;color:#64748b;margin-top:0.125rem}
+
+    .contact-section{padding:6rem 0;background-color:#f8fafc}
+    .contact-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:3rem}
+    .contact-grid>*{min-width:0}
+    .contact-info-side{display:flex;flex-direction:column;gap:1.5rem}
+    .contact-form-side{display:flex;flex-direction:column;gap:1.5rem}
+
+    .profile-card{background:linear-gradient(135deg,#fff,#f8fafc);border:1px solid #e2e8f0;border-radius:1.5rem;padding:2rem;box-shadow:0 4px 6px -1px rgba(0,0,0,0.05),0 10px 15px -3px rgba(0,0,0,0.03)}
+    .profile-card-inner{display:flex;align-items:center;gap:1.25rem}
+    .profile-card img{width:4rem;height:4rem;border-radius:1rem;object-fit:cover;box-shadow:0 4px 12px rgba(0,0,0,0.1)}
+    .profile-name{font-weight:700;font-size:1.125rem;font-family:'Space Grotesk',sans-serif;color:#0f172a}
+    .profile-title{font-size:0.8rem;color:#64748b;margin-top:0.125rem}
+    .profile-status{display:inline-flex;align-items:center;gap:0.375rem;margin-top:0.5rem;font-size:0.75rem;font-weight:600;color:#16a34a}
+    .profile-status::before{content:'';width:8px;height:8px;border-radius:50%;background-color:#22c55e;animation:pulse-dot 2s infinite}
+
+    @keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:0.4}}
+    @keyframes fade-up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes fade-in{from{opacity:0}to{opacity:1}}
+    @keyframes slide-up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes ripple{to{transform:scale(4);opacity:0}}
+
+    .animate-fade-up{animation:fade-up 0.6s ease-out forwards;opacity:0}
+    .animate-fade-in{animation:fade-in 0.8s ease-out forwards;opacity:0}
+    .delay-1{animation-delay:0.1s}.delay-2{animation-delay:0.2s}.delay-3{animation-delay:0.3s}.delay-4{animation-delay:0.4s}
+
+    .info-card{background:#fff;border:1px solid #e2e8f0;border-radius:1.25rem;padding:1.5rem;transition:transform 0.3s,box-shadow 0.3s;box-shadow:0 1px 3px rgba(0,0,0,0.04)}
+    .info-card:hover{transform:translateY(-2px);box-shadow:0 12px 24px -8px rgba(0,0,0,0.1)}
+    .info-card-header{display:flex;align-items:flex-start;gap:1rem}
+    .info-card-icon{width:2.75rem;height:2.75rem;border-radius:0.75rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .info-card-icon.amber{background-color:#fffbeb;color:#d97706}
+    .info-card-icon.green{background-color:#f0fdf4;color:#16a34a}
+    .info-card-icon.blue{background-color:#eff6ff;color:#2563eb}
+    .info-card-icon.purple{background-color:#faf5ff;color:#9333ea}
+    .info-card-title{font-weight:700;font-size:0.875rem;color:#0f172a}
+    .info-card-value{font-size:0.875rem;color:#475569;margin-top:0.125rem;line-height:1.5}
+    .info-card-value a{color:#d97706;font-weight:600;text-decoration:none}
+    .info-card-value a:hover{text-decoration:underline}
+    .info-card-action{display:inline-flex;align-items:center;gap:0.375rem;margin-top:0.625rem;font-size:0.75rem;font-weight:600;color:#d97706;text-decoration:none;transition:gap 0.2s}
+    .info-card-action:hover{gap:0.625rem}
+
+    .availability-tags{display:flex;flex-wrap:wrap;gap:0.375rem;margin-top:0.75rem}
+    .availability-tag{padding:0.25rem 0.625rem;border-radius:9999px;font-size:0.7rem;font-weight:600;background-color:#fffbeb;color:#92400e;border:1px solid #fde68a}
+
+    .form-card{background:#fff;border:1px solid #e2e8f0;border-radius:1.5rem;padding:2.5rem;box-shadow:0 4px 6px -1px rgba(0,0,0,0.05),0 10px 15px -3px rgba(0,0,0,0.03);position:relative;overflow:hidden}
+    .form-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#f59e0b,#d97706,#f59e0b)}
+    .form-card-title{font-size:1.5rem;font-weight:700;font-family:'Space Grotesk',sans-serif;color:#0f172a}
+    .form-card-desc{font-size:0.875rem;color:#64748b;margin-top:0.5rem;line-height:1.6}
+
+    .form-row{display:grid;grid-template-columns:1fr;gap:1rem}
+    .form-group{position:relative}
+    .form-group label{display:block;font-size:0.8rem;font-weight:600;color:#475569;margin-bottom:0.375rem}
+    .form-group .required::after{content:'*';color:#dc2626;margin-left:2px}
+    .form-control{width:100%;padding:0.75rem 1rem;border-radius:0.75rem;border:1.5px solid #e2e8f0;background:#fff;color:#0f172a;font-size:0.875rem;font-family:'Inter',sans-serif;outline:none;transition:border-color 0.2s,box-shadow 0.2s}
+    .form-control:focus{border-color:#f59e0b;box-shadow:0 0 0 3px rgba(245,158,11,0.1)}
+    .form-control.error{border-color:#dc2626;box-shadow:0 0 0 3px rgba(220,38,38,0.1)}
+    .form-control::placeholder{color:#94a3b8}
+    .form-error{font-size:0.7rem;color:#dc2626;margin-top:0.25rem;display:none}
+    .form-error.show{display:block}
+    select.form-control{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;padding-right:2.5rem}
+    textarea.form-control{resize:vertical;min-height:120px}
+    .form-check{display:flex;align-items:center;gap:0.625rem;margin-top:0.75rem}
+    .form-check input[type="checkbox"]{width:1.125rem;height:1.125rem;border-radius:0.25rem;border:1.5px solid #cbd5e1;accent-color:#f59e0b;cursor:pointer}
+    .form-check label{font-size:0.8rem;color:#475569;cursor:pointer;margin-bottom:0}
+    .form-check label a{color:#d97706;font-weight:600}
+
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;padding:0.875rem 2rem;border-radius:0.75rem;font-size:0.875rem;font-weight:700;border:none;cursor:pointer;transition:all 0.2s;font-family:'Inter',sans-serif;position:relative;overflow:hidden;text-decoration:none}
+    .btn:focus-visible{outline:2px solid #f59e0b;outline-offset:2px}
+    .btn-primary{background:linear-gradient(135deg,#f59e0b,#d97706);color:#020617;box-shadow:0 4px 14px rgba(245,158,11,0.3)}
+    .btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(245,158,11,0.4)}
+    .btn-primary:active{transform:translateY(0)}
+    .btn-secondary{background:#fff;color:#0f172a;border:1.5px solid #e2e8f0;box-shadow:0 1px 3px rgba(0,0,0,0.04)}
+    .btn-secondary:hover{background:#f8fafc;border-color:#cbd5e1;transform:translateY(-1px)}
+    .btn-success{background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;box-shadow:0 4px 14px rgba(34,197,94,0.3);pointer-events:none}
+    .btn-full{width:100%}
+    .btn .ripple-effect{position:absolute;border-radius:50%;background-color:rgba(255,255,255,0.4);transform:scale(0);animation:ripple 0.6s linear;pointer-events:none}
+
+    .btn-group{display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:1.5rem}
+    .btn-group .btn{flex:1;min-width:200px}
+
+    .submit-success{display:none;text-align:center;padding:3rem 1rem}
+    .submit-success.show{display:block;animation:fade-in 0.5s ease-out}
+    .submit-success-icon{width:4rem;height:4rem;border-radius:50%;background:linear-gradient(135deg,#22c55e,#16a34a);display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;box-shadow:0 8px 24px rgba(34,197,94,0.3)}
+    .submit-success-icon svg{width:2rem;height:2rem;color:#fff}
+    .submit-success-title{font-size:1.5rem;font-weight:700;font-family:'Space Grotesk',sans-serif;color:#0f172a}
+    .submit-success-desc{font-size:0.875rem;color:#64748b;margin-top:0.5rem;line-height:1.6;max-width:400px;margin-left:auto;margin-right:auto}
+
+    .why-section{padding:6rem 0;background:#fff}
+    .why-grid{display:grid;grid-template-columns:1fr;gap:1.5rem;margin-top:3rem}
+    .why-card{padding:2rem;border-radius:1.25rem;border:1px solid #e2e8f0;transition:transform 0.3s,box-shadow 0.3s,background-color 0.3s;background:#fff}
+    .why-card:hover{transform:translateY(-4px);box-shadow:0 20px 40px -12px rgba(0,0,0,0.1);background:#f8fafc}
+    .why-card-icon{width:3rem;height:3rem;border-radius:0.75rem;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;background:linear-gradient(135deg,#fffbeb,#fef3c7);color:#d97706}
+    .why-card-title{font-weight:700;font-size:1rem;font-family:'Space Grotesk',sans-serif;color:#0f172a}
+    .why-card-desc{font-size:0.85rem;color:#64748b;line-height:1.6;margin-top:0.375rem}
+
+    .response-card{background:linear-gradient(135deg,#fff,#f8fafc);border:1px solid #e2e8f0;border-radius:1.5rem;padding:2rem;margin-top:3rem;display:grid;grid-template-columns:1fr;gap:1.5rem}
+    .response-item{display:flex;align-items:center;gap:0.75rem;font-size:0.9rem;color:#475569}
+    .response-item svg{flex-shrink:0;color:#22c55e}
+
+    .faq-section{padding:6rem 0;background:#f8fafc}
+    .faq-list{max-width:800px;margin:2.5rem auto 0;display:flex;flex-direction:column;gap:0.75rem}
+    .faq-item{border:1px solid #e2e8f0;border-radius:1rem;overflow:hidden;background:#fff;transition:box-shadow 0.2s}
+    .faq-item:hover{box-shadow:0 4px 12px rgba(0,0,0,0.05)}
+    .faq-question{width:100%;padding:1.25rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;background:none;border:none;font-size:0.95rem;font-weight:600;color:#0f172a;cursor:pointer;text-align:left;font-family:'Inter',sans-serif;transition:background-color 0.2s}
+    .faq-question:hover{background-color:#f8fafc}
+    .faq-question:focus-visible{outline:2px solid #f59e0b;outline-offset:-2px;border-radius:1rem}
+    .faq-question svg{flex-shrink:0;transition:transform 0.3s;color:#94a3b8}
+    .faq-item.open .faq-question svg{transform:rotate(180deg)}
+    .faq-answer{padding:0 1.5rem 1.25rem;font-size:0.875rem;color:#64748b;line-height:1.7;display:none}
+    .faq-item.open .faq-answer{display:block;animation:fade-up 0.3s ease-out}
+
+    .map-section{padding:6rem 0;background:#fff}
+    .map-container{position:relative;border-radius:1.5rem;overflow:hidden;border:1px solid #e2e8f0;box-shadow:0 4px 6px -1px rgba(0,0,0,0.05);background:#fff}
+    .map-placeholder{text-align:center;padding:2rem}
+    .map-placeholder svg{color:#94a3b8;margin:0 auto 1rem}
+    .map-placeholder h3{font-size:1.125rem;font-weight:700;font-family:'Space Grotesk',sans-serif;color:#0f172a}
+    .map-placeholder p{font-size:0.85rem;color:#64748b;margin-top:0.375rem}
+    .map-actions{display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:1.5rem;justify-content:center}
+    .map-actions .btn{font-size:0.8rem;padding:0.625rem 1.25rem}
+
+    .floating-actions{position:fixed;bottom:2rem;right:2rem;z-index:1000;display:flex;flex-direction:column;gap:0.75rem}
+    .floating-btn{width:3.25rem;height:3.25rem;border-radius:50%;display:flex;align-items:center;justify-content:center;border:none;cursor:pointer;transition:all 0.3s;box-shadow:0 8px 24px rgba(0,0,0,0.15);position:relative;color:#fff}
+    .floating-btn:hover{transform:scale(1.1);box-shadow:0 12px 32px rgba(0,0,0,0.2)}
+    .floating-btn:focus-visible{outline:2px solid #f59e0b;outline-offset:2px}
+    .floating-btn.whatsapp{background:linear-gradient(135deg,#25D366,#128C7E)}
+    .floating-btn.phone{background:linear-gradient(135deg,#22c55e,#16a34a)}
+    .floating-btn.email{background:linear-gradient(135deg,#f59e0b,#d97706)}
+    .floating-btn .tooltip{position:absolute;right:calc(100% + 12px);top:50%;transform:translateY(-50%);background:#1e293b;color:#f8fafc;padding:0.375rem 0.75rem;border-radius:0.5rem;font-size:0.75rem;font-weight:600;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity 0.2s}
+    .floating-btn:hover .tooltip{opacity:1}
+
+    .section-header{text-align:center;max-width:650px;margin:0 auto}
+    .section-label{display:inline-flex;align-items:center;gap:0.5rem;padding:0.375rem 1rem;border-radius:9999px;font-size:0.75rem;font-weight:600;background-color:#fffbeb;color:#d97706;border:1px solid #fde68a;margin-bottom:1rem}
+    .section-title{font-size:clamp(1.75rem,3.5vw,2.5rem);font-weight:700;font-family:'Space Grotesk',sans-serif;color:#0f172a;line-height:1.15;letter-spacing:-0.02em}
+    .section-desc{font-size:1rem;color:#64748b;line-height:1.7;margin-top:0.75rem}
+
+    .social-bar{display:flex;gap:0.75rem;margin-top:1.25rem;flex-wrap:wrap}
+    .social-link{width:2.5rem;height:2.5rem;border-radius:0.75rem;display:flex;align-items:center;justify-content:center;transition:all 0.3s;color:#fff;border:none;cursor:pointer;text-decoration:none}
+    .social-link:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,0.15)}
+
+    .quick-reply-badge{display:inline-flex;align-items:center;gap:0.375rem;padding:0.375rem 0.75rem;border-radius:0.5rem;font-size:0.75rem;font-weight:600;background-color:#f0fdf4;color:#16a34a;border:1px solid #bbf7d0;margin-top:0.75rem}
+
+    @media(min-width:640px){.form-row{grid-template-columns:repeat(2,1fr)}.why-grid{grid-template-columns:repeat(2,1fr)}.response-card{grid-template-columns:repeat(3,1fr)}}
+    @media(min-width:1024px){.contact-grid{grid-template-columns:4fr 8fr}.why-grid{grid-template-columns:repeat(3,1fr)}}
+    @media(max-width:767px){.floating-actions{bottom:1rem;right:1rem}.floating-btn{width:2.75rem;height:2.75rem}.floating-btn .tooltip{display:none}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important}}
+  </style>
+<link rel="stylesheet" href="css/premium.css">
+<style>
+  /* Contact-specific styling complements the homepage's neutral and violet palette. */
+  html body .contact-hero{padding:clamp(3rem,6vw,5rem) 0;background:radial-gradient(ellipse at 90% 25%,rgba(121,40,232,.09),transparent 45%),#e9e9e8!important;border-bottom:1px solid #ddd9e5}
+  html body .contact-hero::before,html body .contact-hero::after{display:none}
+  html body .contact-hero .hero-title{color:#33343b!important}
+  html body .contact-hero .hero-title span{background:none!important;color:#7928e8!important;-webkit-text-fill-color:#7928e8!important}
+  html body .contact-hero .hero-desc{color:#4b5563!important}
+  html body .contact-hero .hero-badge{color:#6420bd!important;background:#f4edff!important;border-color:#e0ccfb!important}
+  .contact-hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.75rem}
+  html body .contact-hero .contact-hero-actions .btn{padding:.85rem 1.25rem;font-size:.9rem;border-radius:10px}
+  html body .contact-hero .contact-hero-actions .contact-main-action{background:#7928e8!important;color:#fff!important;box-shadow:none!important}
+  html body .contact-hero .contact-hero-actions .contact-direct{background:#fff!important;color:#522099!important;border:1px solid #d8c9ef!important;box-shadow:none!important}
+  html body .contact-section{padding:clamp(3rem,5vw,5rem) 0;background:#f7f6f3}
+  html body .contact-grid{gap:clamp(1.25rem,3vw,2.5rem)}
+  .contact-info-side{gap:1rem}
+  html body .contact-section .info-card,html body .contact-section .profile-card,html body .contact-section .form-card{border:1px solid #e5e1ea;border-radius:20px;box-shadow:0 10px 28px rgba(31,24,45,.06)}
+  html body .contact-section .form-card{padding:clamp(1.4rem,3vw,2.5rem)}
+  html body .contact-section .form-card::before{background:linear-gradient(90deg,#7928e8,#b89aef)}
+  html body .contact-section .info-card-value a,html body .contact-section .info-card-action{color:#6420bd}
+  html body .contact-section .form-control:focus{border-color:#7928e8!important;box-shadow:0 0 0 4px rgba(121,40,232,.14)!important}
+  html body .contact-section .btn-primary{background:#7928e8!important;color:#fff!important;box-shadow:none!important}
+  html body .contact-section .btn-primary:hover{background:#6620c9!important}
+  .form-hint{font-size:.8rem;color:#475569;line-height:1.5;margin-top:.4rem}
+  .field-optional{color:#64748b;font-weight:400}
+  @media(max-width:580px){.contact-hero-actions .btn{width:100%}.contact-section .btn-group .btn{min-width:0}.form-check{align-items:flex-start}}
+</style>
+<link rel="stylesheet" href="css/chat-widget.css">
+<script src="js/chat-widget.js" defer></script>
+</head>
+<body>
+
+<div class="min-h-screen flex flex-col" id="top">
+
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="images/sunny-profile.JPG" alt="Sunny Thakur Lohar" style="width:2.5rem;height:2.5rem;border-radius:0.5rem;object-fit:cover;box-shadow:0 4px 6px -1px rgba(0,0,0,0.1);">
+        <div>
+          <span class="nav-logo-text">Sunny Thakur Lohar</span>
+          <span class="nav-logo-sub">London Construction Professional</span>
+        </div>
+      </a>
+      <nav class="nav-desktop">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Services</a>
+        <a href="skills.html">Skills</a>
+        <a href="experience.html">Experience</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html" style="color:var(--amber-500);font-weight:700;">Contact</a>
+      </nav>
+      <div class="nav-cta">
+        <a href="tel:+447833903546" class="nav-phone">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          +44 7833 903546
+        </a>
+        <a href="contact.html" class="nav-hire">Hire Me</a>
+      </div>
+      <div class="nav-hamburger">
+        <button onclick="toggleMobileMenu()" aria-label="Toggle navigation menu">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="nav-mobile">
+      <a href="index.html" onclick="closeMobileMenu()">Home</a>
+      <a href="about.html" onclick="closeMobileMenu()">About</a>
+      <a href="services.html" onclick="closeMobileMenu()">Services</a>
+      <a href="skills.html" onclick="closeMobileMenu()">Skills</a>
+      <a href="experience.html" onclick="closeMobileMenu()">Experience</a>
+      <a href="projects.html" onclick="closeMobileMenu()">Projects</a>
+      <a href="contact.html" onclick="closeMobileMenu()">Contact</a>
+      <div class="nav-mobile-cta">
+        <a href="tel:+447833903546" class="nav-mobile-phone">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          +44 7833 903546
+        </a>
+        <a href="contact.html" onclick="closeMobileMenu()" class="nav-mobile-hire">Get a Quote</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="contact-hero" aria-label="Contact hero">
+    <div class="container">
+      <div style="max-width:800px;" class="animate-fade-up">
+        <div class="hero-badge">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          London-Based Construction Professional
+        </div>
+        <h1 class="hero-title">Let's Build Something <span>Great Together</span></h1>
+        <p class="hero-desc">Sunny welcomes enquiries for construction, electrical, plumbing, carpentry, fire alarm systems, renovation, and property maintenance services across London and Greater London. Every project, large or small, receives the same dedication to quality and craftsmanship.</p>
+        <div class="contact-hero-actions">
+          <a href="#enquiryHeading" class="btn btn-primary contact-main-action">
+            Send an Enquiry
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a href="tel:+447833903546" class="btn btn-secondary contact-direct">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            +44 7833 903546
+          </a>
+          <a href="mailto:sunnyrs839@gmail.com" class="btn btn-secondary contact-direct">sunnyrs839@gmail.com</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Main -->
+  <section class="contact-section" id="contactFormSection" aria-label="Contact information and form">
+    <div class="container">
+      <div class="contact-grid">
+
+        <!-- Left: Info -->
+        <div class="contact-info-side">
+
+          <div class="profile-card animate-fade-up delay-1">
+            <div class="profile-card-inner">
+              <img src="images/sunny-profile.JPG" alt="Sunny Thakur Lohar">
+              <div style="min-width:0;">
+                <div class="profile-name">Sunny Thakur Lohar</div>
+                <div class="profile-title">Construction &amp; Building Professional — London</div>
+                <div class="profile-status">Available for new projects</div>
+              </div>
+            </div>
+            <div class="quick-reply-badge">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              Get in touch to discuss your project
+            </div>
+          </div>
+
+          <div class="info-card animate-fade-up delay-2">
+            <div class="info-card-header">
+              <div class="info-card-icon amber">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div>
+                <div class="info-card-title">Phone</div>
+                <div class="info-card-value"><a href="tel:+447833903546" aria-label="Call +44 7833 903546">+44 7833 903546</a></div>
+                <a href="tel:+447833903546" class="info-card-action">
+                  Click to Call
+                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-card animate-fade-up delay-2">
+            <div class="info-card-header">
+              <div class="info-card-icon blue">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div>
+                <div class="info-card-title">Email</div>
+                <div class="info-card-value"><a href="mailto:sunnyrs839@gmail.com" aria-label="Email sunnyrs839@gmail.com">sunnyrs839@gmail.com</a></div>
+                <a href="mailto:sunnyrs839@gmail.com" class="info-card-action">
+                  Click to Email
+                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-card animate-fade-up delay-3">
+            <div class="info-card-header">
+              <div class="info-card-icon green">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <div class="info-card-title">Location</div>
+                <div class="info-card-value">London, United Kingdom</div>
+                <a href="https://www.google.com/maps/search/London+United+Kingdom" target="_blank" rel="noopener noreferrer" class="info-card-action">
+                  Open in Maps
+                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-card animate-fade-up delay-3">
+            <div class="info-card-header">
+              <div class="info-card-icon purple">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <div>
+                <div class="info-card-title">Available For</div>
+                <div class="availability-tags">
+                  <span class="availability-tag">Construction Projects</span>
+                  <span class="availability-tag">Property Maintenance</span>
+                  <span class="availability-tag">Renovation Work</span>
+                  <span class="availability-tag">Electrical Services</span>
+                  <span class="availability-tag">Plumbing Services</span>
+                  <span class="availability-tag">Carpentry Services</span>
+                  <span class="availability-tag">Fire Alarm Systems</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-card animate-fade-up delay-4">
+            <div class="info-card-header">
+              <div class="info-card-icon amber">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4-4 4 4 0 0 0-4 4z"/><path d="M15.5 8.5a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/><path d="M21 16a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5z"/></svg>
+              </div>
+              <div>
+                <div class="info-card-title">Follow Me</div>
+                <div class="social-bar">
+                  <a href="https://www.facebook.com/sunny.thakur.928247" target="_blank" rel="noopener noreferrer" class="social-link" style="background:#1877F2;" aria-label="Facebook">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                  </a>
+                  <a href="https://www.instagram.com/sunnythakur1520/?hl=en" target="_blank" rel="noopener noreferrer" class="social-link" style="background:radial-gradient(circle at 30% 110%,#ffdb58,#f58529 50%,#dd2a7b 60%,#8134af 80%,#515bd4);" aria-label="Instagram">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                  </a>
+                  <a href="https://www.tiktok.com/@sunny.sharma.55?lang=en" target="_blank" rel="noopener noreferrer" class="social-link" style="background:#000;" aria-label="TikTok">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+                  </a>
+                  <a href="https://wa.me/447833903546" target="_blank" rel="noopener noreferrer" class="social-link" style="background:#25D366;" aria-label="WhatsApp">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right: Form -->
+        <div class="contact-form-side animate-fade-up delay-2">
+          <div class="form-card">
+            <div id="formContainer">
+              <h2 class="form-card-title" id="enquiryHeading" tabindex="-1">Send an Enquiry</h2>
+              <p class="form-card-desc">Fill out the form below with details about your project. Your enquiry is sent using FormSubmit; you can also call or email directly.</p>
+              <noscript><p>Please call or email Sunny directly; the enquiry form requires JavaScript.</p></noscript>
+              <form id="contactForm" novalidate onsubmit="return false" style="margin-top:2rem;">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="fieldName" class="required">Full Name</label>
+                    <input id="fieldName" type="text" aria-describedby="errName" class="form-control" placeholder="Your full name" required aria-required="true">
+                    <div class="form-error" id="errName">Please enter at least 2 characters</div>
+                  </div>
+                  <div class="form-group">
+                    <label for="fieldCompany">Company Name <span style="color:#94a3b8;font-weight:400;">(optional)</span></label>
+                    <input id="fieldCompany" type="text" class="form-control" placeholder="Company Ltd">
+                  </div>
+                </div>
+                <div class="form-group" style="margin-top:1rem;">
+                  <label for="fieldContactMethod">Preferred Contact Method</label>
+                  <select id="fieldContactMethod" class="form-control" aria-describedby="contactMethodHelp">
+                    <option>No Preference</option>
+                    <option>Email</option>
+                    <option>Phone Call</option>
+                    <option>WhatsApp</option>
+                  </select>
+                  <p class="form-hint" id="contactMethodHelp">Provide the contact details for your chosen method. With no preference, provide an email address or phone number.</p>
+                </div>
+                <div class="form-row" style="margin-top:1rem;">
+                  <div class="form-group">
+                    <label for="fieldEmail">Email Address <span id="emailRequirement" class="field-optional">(optional)</span></label>
+                    <input id="fieldEmail" type="email" autocomplete="email" aria-describedby="errEmail contactMethodHelp" class="form-control" placeholder="you@example.com">
+                    <div class="form-error" id="errEmail">Please enter a valid email address</div>
+                  </div>
+                  <div class="form-group">
+                    <label for="fieldPhone">Phone Number <span id="phoneRequirement" class="field-optional">(optional)</span></label>
+                    <input id="fieldPhone" type="tel" autocomplete="tel" aria-describedby="errPhone contactMethodHelp" class="form-control" placeholder="+44 7XXX XXXXXX">
+                    <div class="form-error" id="errPhone">Please enter a phone number with at least 7 digits</div>
+                  </div>
+                </div>
+                <div class="form-row" style="margin-top:1rem;">
+                  <div class="form-group">
+                    <label for="fieldService">Service <span class="field-optional">(optional)</span></label>
+                    <select id="fieldService" class="form-control">
+                      <option value="">Select a service</option>
+                      <option>General Building &amp; Construction</option>
+                      <option>Electrical Installation</option>
+                      <option>Plumbing</option>
+                      <option>Carpentry &amp; Joinery</option>
+                      <option>Fire Alarm Systems</option>
+                      <option>Interior Renovation</option>
+                      <option>Property Maintenance</option>
+                      <option>Other</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="fieldLocation">Project Location <span class="field-optional">(optional)</span></label>
+                    <input id="fieldLocation" type="text" aria-describedby="errLocation" class="form-control" placeholder="London area / postcode">
+                    <div class="form-error" id="errLocation">Please enter at least 2 characters</div>
+                  </div>
+                </div>
+                <div class="form-row" style="margin-top:1rem;">
+                  <div class="form-group">
+                    <label for="fieldBudget">Budget <span style="color:#94a3b8;font-weight:400;">(optional)</span></label>
+                    <select id="fieldBudget" class="form-control">
+                      <option value="">Select range</option>
+                      <option>Under £1,000</option>
+                      <option>£1,000 - £5,000</option>
+                      <option>£5,000 - £10,000</option>
+                      <option>£10,000 - £25,000</option>
+                      <option>£25,000 - £50,000</option>
+                      <option>£50,000+</option>
+                      <option>Not sure yet</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-row" style="margin-top:1rem;">
+                  <div class="form-group">
+                    <label for="fieldDate">Preferred Start Date <span style="color:#94a3b8;font-weight:400;">(optional)</span></label>
+                    <input id="fieldDate" type="date" class="form-control">
+                  </div>
+                </div>
+                <div class="form-group" style="margin-top:1rem;">
+                  <label for="fieldMessage" class="required">Message</label>
+                  <textarea id="fieldMessage" aria-describedby="errMessage" class="form-control" placeholder="Describe your project — scope, timeline, materials, or any specific requirements. The more detail you provide, the more accurate the response." required aria-required="true"></textarea>
+                  <div class="form-error" id="errMessage">Please describe your project in at least 10 characters</div>
+                </div>
+                <div class="form-check">
+                  <input type="checkbox" id="fieldPrivacy" required aria-required="true">
+                  <label for="fieldPrivacy">I agree to the <a href="privacy.html" style="color:#92400e;font-weight:600;">Privacy Policy</a></label>
+                </div>
+                <div id="contactFormMsg" role="alert" style="display:none;margin-top:1rem;padding:0.75rem 1rem;border-radius:0.75rem;font-size:0.8rem;text-align:center;"></div>
+                <div class="btn-group">
+                  <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                    Send Enquiry
+                  </button>
+                </div>
+                <div class="btn-group" style="margin-top:0.5rem;">
+                  <a href="tel:+447833903546" class="btn btn-secondary btn-full">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    Call Sunny
+                  </a>
+                </div>
+              </form>
+            </div>
+
+            <!-- Success -->
+            <div class="submit-success" id="submitSuccess" role="status" tabindex="-1">
+              <div class="submit-success-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div class="submit-success-title">Enquiry submitted</div>
+              <div class="submit-success-desc">The form service accepted your enquiry. If you don't hear back, please call or email Sunny directly.</div>
+              <button class="btn btn-secondary" onclick="resetForm()" style="margin-top:1.5rem;">Send Another Enquiry</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Contact Me -->
+  <section class="why-section" aria-label="Why choose Sunny">
+    <div class="container">
+      <div class="section-header animate-fade-up">
+        <div class="section-label">Why Work With Sunny</div>
+        <h2 class="section-title">Quality &amp; Professionalism You Can Trust</h2>
+        <p class="section-desc">Every project receives the same dedication — whether it's a small repair or a full renovation. Here's what sets Sunny apart.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-card animate-fade-up delay-1">
+          <div class="why-card-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <div class="why-card-title">Reliable Workmanship</div>
+          <div class="why-card-desc">Every project is completed to the highest standard, with meticulous attention to detail and a commitment to quality that ensures lasting results.</div>
+        </div>
+        <div class="why-card animate-fade-up delay-2">
+          <div class="why-card-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          </div>
+          <div class="why-card-title">Professional Communication</div>
+          <div class="why-card-desc">Clear, prompt communication from initial enquiry through project completion. You'll always know exactly what's happening and when.</div>
+        </div>
+        <div class="why-card animate-fade-up delay-3">
+          <div class="why-card-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </div>
+          <div class="why-card-title">Attention to Detail</div>
+          <div class="why-card-desc">No shortcuts, no compromises. Every aspect of the work is carefully planned and executed, ensuring a finish that meets and exceeds expectations.</div>
+        </div>
+        <div class="why-card animate-fade-up delay-3">
+          <div class="why-card-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div class="why-card-title">Customer-Focused Approach</div>
+          <div class="why-card-desc">Your vision and requirements come first. Sunny takes the time to understand your needs and works collaboratively to bring your project to life.</div>
+        </div>
+        <div class="why-card animate-fade-up delay-4">
+          <div class="why-card-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <div class="why-card-title">Commitment to Quality</div>
+          <div class="why-card-desc">Only the best materials, tools, and techniques are used. Work is carried out in compliance with UK building regulations and British Standards.</div>
+        </div>
+        <div class="why-card animate-fade-up delay-4">
+          <div class="why-card-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          </div>
+          <div class="why-card-title">Strong Work Ethic</div>
+          <div class="why-card-desc">Reliable, punctual, and dedicated. Projects are completed on time and within budget, with minimal disruption to your home or business.</div>
+        </div>
+      </div>
+
+      <div class="response-card animate-fade-up">
+        <div class="response-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Email enquiries are welcome</span>
+        </div>
+        <div class="response-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Phone enquiries welcomed — <strong>call +44 7833 903546</strong></span>
+        </div>
+        <div class="response-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Flexible availability — <strong>daytime, evening &amp; weekend work considered</strong></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section" id="faq" aria-label="Frequently asked questions">
+    <div class="container">
+      <div class="section-header animate-fade-up">
+        <div class="section-label">Questions &amp; Answers</div>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-desc">Everything you need to know before getting in touch.</p>
+      </div>
+      <div class="faq-list animate-fade-up delay-1" id="faqList">
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">
+            <span>What services do you provide?</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer">Sunny provides a comprehensive range of construction and building services including general building and construction, electrical installation and wiring, plumbing and heating, carpentry and joinery, fire alarm systems (design, installation, and maintenance), interior renovation, and property maintenance across London and Greater London.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">
+            <span>Which areas do you cover?</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer">Sunny is based in London and services all areas of London and Greater London. Projects further afield may be considered on a case-by-case basis — please enquire to discuss.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">
+            <span>How do I request a quotation?</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer">Fill out the enquiry form with your project scope, location and requirements, or contact Sunny by phone, email or WhatsApp to discuss a quotation.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">
+            <span>Can I discuss my project before hiring?</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer">Absolutely. Sunny is happy to discuss your project via phone, email, or WhatsApp before any commitment. A no-obligation consultation can be arranged to discuss your requirements, inspect the site if needed, and provide accurate advice and pricing.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">
+            <span>What information should I include in my enquiry?</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer">To help Sunny provide an accurate response, include: the type of work required, your location or postcode, a brief description of the project scope, preferred timeline, and any relevant photos or documents. The more detail you provide, the more accurate your quotation will be.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Map -->
+  <section class="map-section" aria-label="Location map">
+    <div class="container">
+      <div class="section-header animate-fade-up">
+        <div class="section-label">Based in London</div>
+        <h2 class="section-title">Serving London &amp; Greater London</h2>
+        <p class="section-desc">Available for projects across the capital and surrounding areas.</p>
+      </div>
+      <div class="map-container animate-fade-up delay-1" style="margin-top:2.5rem;">
+        <div style="width:100%;height:100%;min-height:400px;display:flex;flex-direction:column;">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d317716.6064933063!2d-0.4312443159810004!3d51.52860701049907!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47d8a00baf21de75%3A0x52963a5addd52a99!2sLondon%2C%20UK!5e0!3m2!1sen!2s!4v1"
+            width="100%"
+            height="400"
+            style="border:0;width:100%;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Map showing London, UK — service area for Sunny Thakur Lohar"
+            aria-label="Interactive Google Map of London, United Kingdom">
+          </iframe>
+          <div style="display:flex;gap:0.75rem;justify-content:center;padding:1rem;background:#fff;border-top:1px solid #e2e8f0;flex-wrap:wrap;">
+            <a href="https://www.google.com/maps/dir/?api=1&destination=London+UK" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="font-size:0.8rem;padding:0.625rem 1.25rem;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Get Directions
+            </a>
+            <a href="https://www.google.com/maps/search/London+United+Kingdom" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="font-size:0.8rem;padding:0.625rem 1.25rem;">
+              Open in Google Maps
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1rem;">
+            <div style="width:2.5rem;height:2.5rem;border-radius:0.5rem;background-color:var(--amber-500);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.25rem;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--slate-900);" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            </div>
+            <div>
+              <span style="font-weight:700;font-size:1.125rem;color:var(--white);font-family:'Space Grotesk',sans-serif;display:block;">Sunny Thakur Lohar</span>
+              <span style="font-size:0.75rem;color:var(--amber-400);font-weight:500;display:block;">Construction & Building Professional</span>
+            </div>
+          </div>
+          <p class="footer-brand-text">London-based construction, electrical, plumbing, carpentry, and fire alarm services, with a focus on clear communication and careful workmanship.</p>
+        </div>
+        <div>
+          <h3 class="footer-heading">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Sunny</a></li>
+            <li><a href="services.html">Services Offered</a></li>
+            <li><a href="skills.html">Skills & Expertise</a></li>
+            <li><a href="experience.html">Work Experience</a></li>
+            <li><a href="projects.html">Project Gallery</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Core Services</h3>
+          <ul class="footer-links">
+            <li>Builder & General Construction</li>
+            <li>Electrical Installation & Wiring</li>
+            <li>Plumbing & Pipefitting</li>
+            <li>Carpentry & Joinery</li>
+            <li>Fire Alarm Systems Specialist</li>
+            <li>Interior Design & Renovation</li>
+          </ul>
+        </div>
+        <div>
+          <div>
+            <h3 class="footer-heading" style="display:flex;align-items:center;gap:0.5rem;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--amber-400);" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Contact &amp; Social
+            </h3>
+            <ul class="footer-contact">
+              <li>
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--amber-400);flex-shrink:0;" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span>London, <strong style="color:var(--white);">United Kingdom</strong></span>
+              </li>
+              <li>
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--amber-400);flex-shrink:0;" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <a href="tel:+447833903546" style="font-weight:600;">+44 7833 903546</a>
+              </li>
+              <li>
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--amber-400);flex-shrink:0;" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <a href="mailto:sunnyrs839@gmail.com" style="font-weight:600;">sunnyrs839@gmail.com</a>
+              </li>
+            </ul>
+            <div style="margin-top:0.75rem;display:flex;gap:0.5rem;flex-wrap:wrap;">
+              <a href="tel:+447833903546" style="display:inline-flex;align-items:center;gap:0.375rem;padding:0.375rem 0.75rem;border-radius:0.5rem;background-color:#22C55E;color:white;font-size:0.7rem;font-weight:700;transition:all 0.2s;box-shadow:0 2px 8px rgba(34,197,94,0.3);" onmouseover="this.style.transform='translateY(-1px)'" onmouseout="this.style.transform=''">
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                Call Now
+              </a>
+              <a href="https://wa.me/447833903546" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:0.375rem;padding:0.375rem 0.75rem;border-radius:0.5rem;background-color:#25D366;color:white;font-size:0.7rem;font-weight:700;transition:all 0.2s;box-shadow:0 2px 8px rgba(37,211,102,0.3);" onmouseover="this.style.transform='translateY(-1px)'" onmouseout="this.style.transform=''">
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                WhatsApp
+              </a>
+            </div>
+            <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--slate-800);">
+              <p style="font-size:0.75rem;color:var(--slate-400);margin-bottom:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;">Follow Me</p>
+              <div style="display:flex;gap:0.75rem;">
+                <a href="https://www.facebook.com/sunny.thakur.928247" target="_blank" rel="noopener noreferrer" style="width:2.5rem;height:2.5rem;border-radius:0.625rem;background-color:#1877F2;display:flex;align-items:center;justify-content:center;transition:all 0.3s;box-shadow:0 4px 12px rgba(24,119,242,0.3);" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(24,119,242,0.5)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                </a>
+                <a href="https://www.instagram.com/sunnythakur1520/?hl=en" target="_blank" rel="noopener noreferrer" style="width:2.5rem;height:2.5rem;border-radius:0.625rem;background:radial-gradient(circle at 30% 110%,#ffdb58,#f58529 50%,#dd2a7b 60%,#8134af 80%,#515bd4);display:flex;align-items:center;justify-content:center;transition:all 0.3s;box-shadow:0 4px 12px rgba(221,42,123,0.3);" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(221,42,123,0.5)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                </a>
+                <a href="https://www.tiktok.com/@sunny.sharma.55?lang=en" target="_blank" rel="noopener noreferrer" style="width:2.5rem;height:2.5rem;border-radius:0.625rem;background-color:#000000;display:flex;align-items:center;justify-content:center;transition:all 0.3s;box-shadow:0 4px 12px rgba(0,0,0,0.3);" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 6px 20px rgba(0,0,0,0.5)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="copyrightYear">2025</span> Sunny Thakur Lohar. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="admin/login.html">Admin Portal</a>
+          <a href="#top" style="display:flex;align-items:center;gap:0.25rem;">Back to Top <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var form = document.getElementById('contactForm');
+  var formContainer = document.getElementById('formContainer');
+  var successContainer = document.getElementById('submitSuccess');
+  var submitBtn = document.getElementById('submitBtn');
+  var msgBox = document.getElementById('contactFormMsg');
+  var contactMethod = document.getElementById('fieldContactMethod');
+
+  function showError(id) {
+    document.getElementById(id).classList.add('show');
+  }
+  function hideError(id) {
+    document.getElementById(id).classList.remove('show');
+  }
+  function markInvalid(el) {
+    el.classList.add('error');
+    el.setAttribute('aria-invalid', 'true');
+  }
+  function markValid(el) {
+    el.classList.remove('error');
+    el.removeAttribute('aria-invalid');
+  }
+
+  function validateField(id, errId, test) {
+    var el = document.getElementById(id);
+    if (!test(el.value)) {
+      markInvalid(el);
+      showError(errId);
+      return false;
+    }
+    markValid(el);
+    hideError(errId);
+    return true;
+  }
+
+  function syncContactRequirements() {
+    var method = contactMethod.value;
+    var needsEmail = method === 'Email';
+    var needsPhone = method === 'Phone Call' || method === 'WhatsApp';
+    [['fieldEmail', 'emailRequirement', needsEmail], ['fieldPhone', 'phoneRequirement', needsPhone]].forEach(function(item) {
+      var input = document.getElementById(item[0]);
+      input.required = item[2];
+      input.setAttribute('aria-required', String(item[2]));
+      document.getElementById(item[1]).textContent = item[2] ? '(required)' : '(optional)';
+      markValid(input);
+    });
+    hideError('errEmail');
+    hideError('errPhone');
+  }
+  contactMethod.addEventListener('change', syncContactRequirements);
+  syncContactRequirements();
+
+  function validateForm() {
+    var ok = true;
+    var method = contactMethod.value;
+    var email = document.getElementById('fieldEmail').value.trim();
+    var phone = document.getElementById('fieldPhone').value.trim();
+    var needEither = method === 'No Preference' && !email && !phone;
+    document.getElementById('errEmail').textContent = needEither ? 'Provide an email address or phone number.' : 'Please enter a valid email address';
+    document.getElementById('errPhone').textContent = needEither ? 'Provide an email address or phone number.' : 'Please enter a phone number with at least 7 digits';
+    ok = validateField('fieldName', 'errName', function(v) { return v.trim().length >= 2; }) && ok;
+    ok = validateField('fieldEmail', 'errEmail', function(v) { return !needEither && (!v.trim() ? method !== 'Email' : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())); }) && ok;
+    ok = validateField('fieldPhone', 'errPhone', function(v) { return !needEither && (!v.trim() ? method !== 'Phone Call' && method !== 'WhatsApp' : v.replace(/\D/g, '').length >= 7); }) && ok;
+    ok = validateField('fieldLocation', 'errLocation', function(v) { return !v.trim() || v.trim().length >= 2; }) && ok;
+    ok = validateField('fieldMessage', 'errMessage', function(v) { return v.trim().length >= 10; }) && ok;
+    if (!document.getElementById('fieldPrivacy').checked) {
+      ok = false;
+      msgBox.style.display = 'block';
+      msgBox.style.backgroundColor = 'rgba(239,68,68,0.15)';
+      msgBox.style.color = '#991b1b';
+      msgBox.textContent = 'Please agree to the Privacy Policy to proceed.';
+    } else {
+      msgBox.style.display = 'none';
+    }
+    return ok;
+  }
+
+  ['fieldName','fieldEmail','fieldPhone','fieldLocation','fieldMessage'].forEach(function(id) {
+    document.getElementById(id).addEventListener('input', function() {
+      markValid(this);
+      var map = {fieldName:'errName',fieldEmail:'errEmail',fieldPhone:'errPhone',fieldLocation:'errLocation',fieldMessage:'errMessage'};
+      hideError(map[id]);
+      if ((id === 'fieldEmail' || id === 'fieldPhone') && contactMethod.value === 'No Preference' && this.value.trim()) {
+        var other = document.getElementById(id === 'fieldEmail' ? 'fieldPhone' : 'fieldEmail');
+        if (!other.value.trim()) { markValid(other); hideError(map[other.id]); }
+      }
+    });
+  });
+
+  document.getElementById('fieldPrivacy').addEventListener('change', function() {
+    if (this.checked) msgBox.style.display = 'none';
+  });
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    if (!validateForm()) {
+      var firstInvalid = form.querySelector('[aria-invalid="true"]');
+      if (firstInvalid) firstInvalid.focus();
+      else document.getElementById('fieldPrivacy').focus();
+      return;
+    }
+
+    var msg = {
+      id: Date.now(),
+      name: document.getElementById('fieldName').value.trim(),
+      company: document.getElementById('fieldCompany').value.trim(),
+      email: document.getElementById('fieldEmail').value.trim(),
+      phone: document.getElementById('fieldPhone').value.trim(),
+      service: document.getElementById('fieldService').value,
+      location: document.getElementById('fieldLocation').value.trim(),
+      contactMethod: document.getElementById('fieldContactMethod').value,
+      budget: document.getElementById('fieldBudget').value,
+      startDate: document.getElementById('fieldDate').value,
+      message: document.getElementById('fieldMessage').value.trim(),
+      privacy: document.getElementById('fieldPrivacy').checked,
+      date: new Date().toISOString(),
+      read: false
+    };
+
+    submitBtn.disabled = true;
+    submitBtn.classList.add('btn-success');
+    submitBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="spin" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke-dasharray="31.4 31.4" stroke-linecap="round"/></svg> Sending...';
+    document.head.insertAdjacentHTML('beforeend', '<style>.spin{animation:spin 1s linear infinite}@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}</style>');
+
+    // Deliver the enquiry by email via FormSubmit.
+    var payload = {
+      name: msg.name,
+      company: msg.company,
+      email: msg.email,
+      phone: msg.phone,
+      service: msg.service,
+      location: msg.location,
+      contact_method: msg.contactMethod,
+      budget: msg.budget,
+      preferred_start_date: msg.startDate,
+      message: msg.message,
+      _subject: 'New website enquiry — ' + msg.name,
+      _template: 'table'
+    };
+
+    function restoreSubmitBtn() {
+      submitBtn.disabled = false;
+      submitBtn.classList.remove('btn-success');
+      submitBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Send Enquiry';
+    }
+
+    var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var abortTimer = controller ? setTimeout(function() { controller.abort(); }, 15000) : null;
+
+    fetch('https://formsubmit.co/ajax/sunnyrs839@gmail.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: controller ? controller.signal : undefined
+    }).then(function(resp) {
+      if (abortTimer) clearTimeout(abortTimer);
+      if (!resp.ok) throw new Error('FormSubmit responded with ' + resp.status);
+      return resp.json();
+    }).then(function(result) {
+      if (!result || (result.success !== true && result.success !== 'true')) throw new Error('Enquiry was not accepted');
+      formContainer.style.display = 'none';
+      successContainer.classList.add('show');
+      form.reset();
+      syncContactRequirements();
+      restoreSubmitBtn();
+      successContainer.focus();
+    }).catch(function() {
+      if (abortTimer) clearTimeout(abortTimer);
+      restoreSubmitBtn();
+      msgBox.style.display = 'block';
+      msgBox.style.backgroundColor = 'rgba(239,68,68,0.15)';
+      msgBox.style.color = '#991b1b';
+      msgBox.textContent = 'We could not confirm that your enquiry was sent. Please call +44 7833 903546 or email sunnyrs839@gmail.com directly.';
+      window.scrollTo({top: document.getElementById('contactFormSection').offsetTop - 100, behavior: 'smooth'});
+    });
+  });
+
+  window.resetForm = function() {
+    successContainer.classList.remove('show');
+    formContainer.style.display = 'block';
+    form.reset();
+    syncContactRequirements();
+    ['fieldName','fieldEmail','fieldPhone','fieldLocation','fieldMessage'].forEach(function(id) {
+      markValid(document.getElementById(id));
+    });
+    ['errName','errEmail','errPhone','errLocation','errMessage'].forEach(function(id) {
+      hideError(id);
+    });
+    msgBox.style.display = 'none';
+    document.getElementById('fieldName').focus();
+  };
+
+  window.toggleFaq = function(btn) {
+    var item = btn.parentElement;
+    var isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(function(el) {
+      el.classList.remove('open');
+      el.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+    });
+    if (!isOpen) {
+      item.classList.add('open');
+      btn.setAttribute('aria-expanded', 'true');
+    }
+  };
+});
+</script>
+<script src="js/premium.js"></script>
+</body>
+</html>
