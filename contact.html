@@ -178,6 +178,15 @@
   html body .contact-hero .hero-desc{color:#4b5563!important}
   html body .contact-hero .hero-badge{color:#6420bd!important;background:#f4edff!important;border-color:#e0ccfb!important}
   .contact-hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.75rem}
+.contact-hero-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:2rem;align-items:center}
+.contact-hero-photo{display:flex;justify-content:flex-end}
+.contact-hero-photo-frame{position:relative;width:min(100%,420px);border-radius:1.5rem;overflow:hidden;box-shadow:0 20px 50px rgba(15,23,42,.18);border:1px solid rgba(255,255,255,.5);background:#fff}
+.contact-hero-photo-img{display:block;width:100%;height:min(560px,70vw);min-height:420px;object-fit:cover;object-position:center top}
+.contact-hero-photo-badge{position:absolute;left:1rem;right:1rem;bottom:1rem;padding:.9rem 1rem;border-radius:1rem;background:rgba(15,23,42,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff}
+.contact-hero-photo-name{display:block;font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:700;line-height:1.2}
+.contact-hero-photo-role{display:block;margin-top:.2rem;font-size:.82rem;color:rgba(255,255,255,.82)}
+@media(max-width:980px){.contact-hero-grid{grid-template-columns:1fr;gap:1.5rem}.contact-hero-photo{justify-content:flex-start}.contact-hero-photo-frame{width:min(100%,440px)}.contact-hero-photo-img{min-height:360px;height:72vw}}
+@media(max-width:640px){.contact-hero-photo-img{min-height:300px}}
   html body .contact-hero .contact-hero-actions .btn{padding:.85rem 1.25rem;font-size:.9rem;border-radius:10px}
   html body .contact-hero .contact-hero-actions .contact-main-action{background:#7928e8!important;color:#fff!important;box-shadow:none!important}
   html body .contact-hero .contact-hero-actions .contact-direct{background:#fff!important;color:#522099!important;border:1px solid #d8c9ef!important;box-shadow:none!important}
@@ -254,25 +263,36 @@
   <!-- Hero -->
   <section class="contact-hero" aria-label="Contact hero">
     <div class="container">
-      <div style="max-width:800px;" class="animate-fade-up">
-        <div class="hero-badge">
-          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          London-Based Construction Professional
-        </div>
-        <h1 class="hero-title">Let's Build Something <span>Great Together</span></h1>
-        <p class="hero-desc">Sunny welcomes enquiries for construction, electrical, plumbing, carpentry, fire alarm systems, renovation, and property maintenance services across London and Greater London. Every project, large or small, receives the same dedication to quality and craftsmanship.</p>
-        <div class="contact-hero-actions">
-          <a href="#enquiryHeading" class="btn btn-primary contact-main-action">
-            Send an Enquiry
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-          </a>
-          <a href="tel:+447833903546" class="btn btn-secondary contact-direct">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            +44 7833 903546
-          </a>
-          <a href="mailto:sunnyrs839@gmail.com" class="btn btn-secondary contact-direct">sunnyrs839@gmail.com</a>
+      <div class="contact-hero-grid">
+        <div style="max-width:800px;" class="animate-fade-up">
+          <div class="hero-badge">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            London-Based Construction Professional
+          </div>
+          <h1 class="hero-title">Let's Build Something <span>Great Together</span></h1>
+          <p class="hero-desc">Sunny welcomes enquiries for construction, electrical, plumbing, carpentry, fire alarm systems, renovation, and property maintenance services across London and Greater London. Every project, large or small, receives the same dedication to quality and craftsmanship.</p>
+          <div class="contact-hero-actions">
+            <a href="#enquiryHeading" class="btn btn-primary contact-main-action">
+              Send an Enquiry
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="tel:+447833903546" class="btn btn-secondary contact-direct">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              +44 7833 903546
+            </a>
+            <a href="mailto:sunnyrs839@gmail.com" class="btn btn-secondary contact-direct">sunnyrs839@gmail.com</a>
+          </div>
         </div>
 
+        <div class="contact-hero-photo animate-fade-up delay-2">
+          <div class="contact-hero-photo-frame">
+            <img src="images/sunny-profile.JPG" alt="Sunny Renivation - Construction Professional in London" class="contact-hero-photo-img" loading="eager" decoding="async">
+            <div class="contact-hero-photo-badge">
+              <span class="contact-hero-photo-name">Sunny Renivation</span>
+              <span class="contact-hero-photo-role">Construction &amp; Building Professional</span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
