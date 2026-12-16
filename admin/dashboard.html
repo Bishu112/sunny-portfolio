@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -6,7 +6,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin CMS | Sunny Thakur Lohar</title>
+  <title>Admin CMS | Sunny Renivation</title>
   <link rel="stylesheet" href="../css/style.css">
   <style>
     *{margin:0;padding:0;box-sizing:border-box}
@@ -78,7 +78,7 @@
         <img src="../images/sunny-profile.JPG" alt="" style="width:2.5rem;height:2.5rem;border-radius:0.75rem;object-fit:cover;" aria-hidden="true">
         <div>
           <span style="font-weight:700;font-size:0.875rem;font-family:'Space Grotesk',sans-serif;display:block;color:#f8fafc;">Admin CMS</span>
-          <span style="font-size:0.75rem;color:#fbbf24;display:block;">Sunny Thakur Lohar</span>
+          <span style="font-size:0.75rem;color:#fbbf24;display:block;">Sunny Renivation</span>
         </div>
       </div>
 
@@ -217,7 +217,7 @@ function saveMessages(data) {
   localStorage.setItem('sunny_contact_messages', JSON.stringify(data));
 }
 function getSettings() {
-  var def = { siteName: 'Sunny Thakur Lohar', tagline: 'London-based multi-skilled constructor — Available for projects now', email: 'sunnyrs839@gmail.com', phone: '+44 7833 903546', whatsapp: '447833903546' };
+  var def = { siteName: 'Sunny Renivation', tagline: 'London-based multi-skilled constructor — Available for projects now', email: 'sunnyrs839@gmail.com', phone: '+44 7833 903546', whatsapp: '447833903546' };
   return JSON.parse(localStorage.getItem('sunny_cms_settings') || JSON.stringify(def));
 }
 function saveSettings(data) {
@@ -657,8 +657,10 @@ pages.reviews = function() {
   }
 
   var rows = reviews.slice().reverse().map(function(r, idx) {
+    var originalIndex = reviews.length - 1 - idx;
+    var isApproved = r.approved !== false && (r.approved === true || String(r.status || '').toLowerCase() === 'approved');
     var dateStr = r.date ? new Date(r.date).toLocaleDateString('en-GB', {day:'numeric',month:'short',year:'numeric'}) : '';
-    return '<tr><td>' + (idx + 1) + '</td><td style="font-weight:600;color:#f8fafc;">' + escapeHtml(r.name) + '</td><td>' + (r.service ? '<span class="badge badge-amber">' + escapeHtml(r.service) + '</span>' : '') + '</td><td>' + stars(r.rating, 14) + '</td><td class="msg-preview">' + escapeHtml((r.text || '').substring(0, 80)) + '</td><td style="font-size:0.75rem;color:#64748b;white-space:nowrap;">' + dateStr + '</td><td><button class="btn btn-sm btn-danger" onclick="deleteReview(' + idx + ')" aria-label="Delete review">Delete</button></td></tr>';
+    return '<tr><td>' + (idx + 1) + '</td><td style="font-weight:600;color:#f8fafc;">' + escapeHtml(r.name) + '</td><td>' + (r.service ? '<span class="badge badge-amber">' + escapeHtml(r.service) + '</span>' : '') + '</td><td>' + stars(r.rating, 14) + '</td><td class="msg-preview">' + escapeHtml((r.text || '').substring(0, 80)) + '</td><td style="font-size:0.75rem;color:#64748b;white-space:nowrap;">' + dateStr + '</td><td><span class="badge ' + (isApproved ? 'badge-green' : 'badge-slate') + '">' + (isApproved ? 'Approved' : 'Not approved') + '</span></td><td><div class="flex gap-2"><button class="btn btn-sm btn-secondary" onclick="toggleReviewApproval(' + originalIndex + ')">' + (isApproved ? 'Unpublish' : 'Approve') + '</button><button class="btn btn-sm btn-danger" onclick="deleteReview(' + originalIndex + ')" aria-label="Delete review">Delete</button></div></td></tr>';
   }).join('');
 
   document.getElementById('pageContent').innerHTML =
@@ -669,10 +671,23 @@ pages.reviews = function() {
       '<div class="stat-card" style="grid-column:1/-1;"><div class="stat-label">Rating Breakdown</div><div style="margin-top:0.75rem;">' + breakdownHtml + '</div></div>' +
     '</div>' +
     '<div class="card"><div class="card-title">All Reviews</div>' +
-    (total ? '<div class="table-wrap"><table class="table" role="table"><thead><tr><th>#</th><th>Name</th><th>Service</th><th>Rating</th><th>Review</th><th>Date</th><th style="text-align:right;">Actions</th></tr></thead><tbody>' + rows + '</tbody></table></div>' :
+    (total ? '<div class="table-wrap"><table class="table" role="table"><thead><tr><th>#</th><th>Name</th><th>Service</th><th>Rating</th><th>Review</th><th>Date</th><th>Status</th><th style="text-align:right;">Actions</th></tr></thead><tbody>' + rows + '</tbody></table></div>' :
     '<div class="empty-state"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><p>No reviews yet.</p></div>') +
     '</div>';
 };
+
+// Reviews without an explicit approval stay private until an admin approves them.
+function toggleReviewApproval(idx) {
+  var reviews = JSON.parse(localStorage.getItem('sunny_reviews') || '[]');
+  var review = reviews[idx];
+  if (!review) return;
+  var isApproved = review.approved !== false && (review.approved === true || String(review.status || '').toLowerCase() === 'approved');
+  review.approved = !isApproved;
+  if (Object.prototype.hasOwnProperty.call(review, 'status')) review.status = isApproved ? 'pending' : 'approved';
+  localStorage.setItem('sunny_reviews', JSON.stringify(reviews));
+  toast(isApproved ? 'Review unpublished.' : 'Review approved.');
+  pages.reviews();
+}
 
 function deleteReview(idx) {
   var reviews = JSON.parse(localStorage.getItem('sunny_reviews') || '[]');
@@ -746,3 +761,4 @@ showPage('dashboard');
 </script>
 </body>
 </html>
+

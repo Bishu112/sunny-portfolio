@@ -1,5 +1,5 @@
-const personalInfo = {
-  name: "Sunny Thakur Lohar",
+﻿const personalInfo = {
+  name: "Sunny Renivation",
   title: "Multi-Skilled Construction & Building Services Professional",
   subtitle: "Builder • Electrician • Plumber • Carpenter • Fire Alarm Specialist",
   location: "London, United Kingdom",
@@ -153,3 +153,4 @@ const serviceImages = [
   "images/services/service-5.jpg",
   "images/services/service-6.jpg"
 ];
+

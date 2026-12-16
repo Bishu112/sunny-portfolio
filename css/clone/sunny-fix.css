@@ -1,4 +1,4 @@
-/* Sunny Thakur Lohar adaptations for the clone homepage.
+﻿/* Sunny Renivation adaptations for the clone homepage.
    Loaded last so these rules win over css/clone/style.css,
    mirroring ASU REF PORT/css/sunny-fix.css. */
 
@@ -215,3 +215,4 @@ html.dark-mode .sunny-rv-card input, html.dark-mode .sunny-rv-card textarea {
   .hero .badge-l { left: 4%; top: auto; bottom: 6%; }
   .hero .badge-r { right: 4%; top: auto; bottom: 6%; left: auto; }
 }
+
